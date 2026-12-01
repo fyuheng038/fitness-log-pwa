@@ -123,7 +123,7 @@ export function CatalogExplorer({ data, update, pick, start }: Shared & { pick?:
 }
 
 export function ExercisePicker({ close, pick, ...shared }: Shared & { close: () => void; pick: (ex: CatalogExercise) => void }) {
-  return <Modal close={close} title="从动作库选择"><CatalogExplorer {...shared} pick={ex => { pick(ex); close(); }}/></Modal>;
+  return <Modal close={close} title="从动作库选择" fillOnMobile><CatalogExplorer {...shared} pick={ex => { pick(ex); close(); }}/></Modal>;
 }
 
 export default function ExerciseLibrary({ data, update, start }: Shared & { start: (ex: CatalogExercise) => void }) {
