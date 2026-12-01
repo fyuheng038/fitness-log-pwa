@@ -67,10 +67,47 @@ select { width:100%; min-height:48px; padding:10px 30px 10px 12px; border:1px so
 .personal-item h3 { margin:0; font-size:18px; }
 .personal-item p { color:#afbba5; font-size:14px; line-height:1.6; white-space:pre-wrap; }
 .personal-item small { font-size:12px; }
-.exercise-modal { position:fixed; padding:0 16px 30px; border:1px solid #35432a; border-radius:22px; width:min(560px,calc(100vw - 16px)); max-height:calc(100dvh - 24px); background:#090d08; color:#f5f7f5; overscroll-behavior:contain; }
+.exercise-modal {
+  --modal-top: calc(env(safe-area-inset-top, 0px) + 8px);
+  --modal-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  --modal-height: calc(100vh - var(--modal-top) - var(--modal-bottom));
+  position: fixed;
+  inset: var(--modal-top) env(safe-area-inset-right, 0px) var(--modal-bottom) env(safe-area-inset-left, 0px);
+  width: min(560px, calc(100% - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-height: var(--modal-height);
+  padding: 0;
+  margin: auto;
+  border: 1px solid #35432a;
+  border-radius: 22px;
+  background: #090d08;
+  color: #f5f7f5;
+  overflow: hidden;
+}
+@supports (height: 100dvh) {
+  .exercise-modal { --modal-height: calc(100dvh - var(--modal-top) - var(--modal-bottom)); }
+}
+@media (max-width: 600px) {
+  .exercise-modal-fill { height: var(--modal-height); margin: 0 auto; }
+}
+.exercise-modal[open] { display: flex; flex-direction: column; }
 .exercise-modal::backdrop { background:#000b; backdrop-filter:blur(5px); }
-.modal-toolbar { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; background:#090d08f5; padding:8px 0; border-bottom:1px solid #2a302c; margin-bottom:16px; }
+.modal-toolbar {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #2a302c;
+}
 .modal-toolbar .text-button { color:#b8f34a; min-height:44px; }
+.modal-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #48543e #090d08;
+  padding: 16px 16px 30px;
+}
 .catalog-link { color:#b8f34a; font-size:13px; }
 .section-line { flex-wrap:wrap; gap:6px; }
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
