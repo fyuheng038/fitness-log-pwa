@@ -71,7 +71,21 @@ function Editor({ data, update, initial, type, templateId, seedExercise, back, s
   const [error,setError] = useState('');
   const [training,setTraining]=useState<Training>(initial ? structuredClone(initial) : { id:uid(), dayNumber:max+1,date:today(),trainingType:template?.templateName??type??'',note:'',createdTime:new Date().toISOString(),updatedTime:new Date().toISOString(),exercises:(names.length ? names : ['']).map(n=>{const ex=resolveExercise({exerciseName:n},data.library);return {...emptyExercise(n,tips.get(n)??(ex?personalFor(ex,data.library)?.personalNote:'')??''),catalogExerciseId:ex?.id};}) });
   const patchEx=(id:string,p:Partial<Exercise>)=>setTraining(t=>({...t,exercises:t.exercises.map(e=>e.id===id?{...e,...p}:e)}));
-  return <main><Header title={initial?'编辑训练':'记录训练'} subtitle="只填需要的数据，其余可以留空" back={saving?undefined:back}/><Card className="form-card"><div className="input-row"><label>日期<input type="date" value={training.date} onChange={e=>setTraining({...training,date:e.target.value})}/></label><label>训练编号<input type="number" value={training.dayNumber} onChange={e=>setTraining({...training,dayNumber:Number(e.target.value)})}/></label></div><label>训练类型<input value={training.trainingType} onChange={e=>setTraining({...training,trainingType:e.target.value})}/></label></Card>
+  return <main>
+    <Header title={initial?'编辑训练':'记录训练'} subtitle="只填需要的数据，其余可以留空" back={saving?undefined:back}/>
+    <Card className="form-card">
+      <div className="input-row training-date-row">
+        <label>
+          日期
+          <input type="date" value={training.date} onChange={e=>setTraining({...training,date:e.target.value})}/>
+        </label>
+        <label>
+          训练编号
+          <input type="number" value={training.dayNumber} onChange={e=>setTraining({...training,dayNumber:Number(e.target.value)})}/>
+        </label>
+      </div>
+      <label>训练类型<input value={training.trainingType} onChange={e=>setTraining({...training,trainingType:e.target.value})}/></label>
+    </Card>
     <div className="section-line"><h2>动作 · {training.exercises.length}</h2><button type="button" className="text-button catalog-link" onClick={()=>setPicking(true)}>从动作库选择</button><button className="text-button" onClick={()=>setTraining({...training,exercises:[...training.exercises,emptyExercise()]})}><Plus/>添加</button></div>
     <div className="stack">{training.exercises.map((e,i)=><Card className="exercise" key={e.id}><div className="between"><span className="number">{String(i+1).padStart(2,'0')}</span><button className="icon-button" onClick={()=>setTraining({...training,exercises:training.exercises.filter(x=>x.id!==e.id)})}><Trash2 size={18}/></button></div><input placeholder="动作名称" value={e.exerciseName} onChange={x=>patchEx(e.id,{exerciseName:x.target.value,catalogExerciseId:matchName(x.target.value)?.id})}/><div className="input-row three"><label>重量 kg<input inputMode="decimal" value={e.weight} onChange={x=>patchEx(e.id,{weight:x.target.value})}/></label><label>次数<input inputMode="numeric" value={e.reps} onChange={x=>patchEx(e.id,{reps:x.target.value})}/></label><label>组数<input inputMode="numeric" value={e.sets} onChange={x=>patchEx(e.id,{sets:x.target.value})}/></label></div><label>动作备注 / 技巧<input placeholder="例如：不要贴太实" value={e.note} onChange={x=>patchEx(e.id,{note:x.target.value})}/></label></Card>)}</div>
     <label className="standalone-label">本次训练备注<textarea value={training.note} onChange={e=>setTraining({...training,note:e.target.value})}/></label>{error&&<p role="alert" className="form-error">{error}</p>}<button className="primary" disabled={saving||!training.trainingType||!training.date} onClick={async()=>{setSaving(true);setError('');try{await save({...training,updatedTime:new Date().toISOString()});}catch{setError('保存失败，请重试。');setSaving(false);}}}><Save/>{saving?'正在保存…':'完成并保存'}</button>{picking&&<ExercisePicker data={data} update={update} close={()=>setPicking(false)} pick={ex=>setTraining(t=>{const next={...emptyExercise(ex.name,personalFor(ex,data.library)?.personalNote??''),catalogExerciseId:ex.id};const empty=t.exercises.length===1&&['exerciseName','weight','sets','reps','note'].every(k=>!t.exercises[0][k as keyof Exercise]);return {...t,exercises:empty?[next]:[...t.exercises,next]};})}/>}</main>;
