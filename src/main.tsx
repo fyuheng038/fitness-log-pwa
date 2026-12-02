@@ -7,3 +7,4 @@ import './style.css';
 registerSW({ immediate: true });
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
 import './library.css';
+import './nutrition.css';

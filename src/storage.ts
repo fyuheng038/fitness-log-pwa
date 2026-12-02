@@ -7,15 +7,32 @@ const dbPromise = openDB('fitness-log-pwa', 1, {
 });
 
 export async function loadData(): Promise<AppData> {
-  const db = await dbPromise;
-  const existing = await db.get('state', 'app');
-  if (existing) return existing as AppData;
+  const tx = (await dbPromise).transaction('state', 'readwrite');
+  const existing = await tx.store.get('app') as AppData | undefined;
+  if (existing) {
+    await tx.done;
+    return existing;
+  }
   const initial = createInitialData();
-  await db.put('state', initial, 'app');
+  await Promise.all([tx.store.put(initial, 'app'), tx.done]);
   return initial;
 }
 
-export async function saveData(data: AppData) { await (await dbPromise).put('state', data, 'app'); }
+export async function updateData(change: (current: AppData) => AppData): Promise<AppData> {
+  const tx = (await dbPromise).transaction('state', 'readwrite');
+  const current = (await tx.store.get('app') as AppData | undefined) ?? createInitialData();
+  const next = change(current);
+  await Promise.all([tx.store.put(next, 'app'), tx.done]);
+  return next;
+}
+
+export function saveData(data: AppData, restoreNutrition = false): Promise<AppData> {
+  return updateData(current => ({
+    ...data,
+    // Training edits and restores of older backups leave the current food log intact.
+    nutrition: restoreNutrition && data.nutrition !== undefined ? data.nutrition : current.nutrition,
+  }));
+}
 
 export { normalizeBackup } from './backup';
 
