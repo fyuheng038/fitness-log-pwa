@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, ArrowLeft, BarChart3, BookOpen, CalendarDays, ChevronRight, CloudDownload, Dumbbell, FileDown, Home, Plus, Save, Search, Settings2, Trash2, Upload } from 'lucide-react';
-import { download, loadData, normalizeBackup, saveData } from './storage';
+import { Activity, ArrowLeft, BarChart3, BookOpen, CalendarDays, ChevronRight, CloudDownload, Dumbbell, FileDown, Home, Plus, Save, Search, Settings2, Trash2, Upload, Utensils } from 'lucide-react';
+import { download, loadData, normalizeBackup, saveData, updateData } from './storage';
 import { trainingTypes, type AppData, type Exercise, type Template, type Training } from './types';
 
 import ExerciseLibrary, { ExercisePicker, MuscleHistory } from './ExerciseLibrary';
 import { byId, matchName, personalFor, resolveExercise } from './catalog';
+import NutritionDiary from './NutritionDiary';
+import { emptyNutritionLog, type NutritionLog } from './nutrition';
 
-type Tab = 'home' | 'history' | 'templates' | 'library' | 'stats';
+type Tab = 'home' | 'history' | 'nutrition' | 'templates' | 'library' | 'stats';
 type View = { type: 'tabs'; tab: Tab } | { type: 'choose' } | { type: 'edit'; training?: Training; trainingType?: string; templateId?: string; seedExercise?: string } | { type: 'template'; template?: Template } | { type: 'detail'; training: Training } | { type: 'backup' };
 const uid = () => crypto.randomUUID();
 const today = () => new Date().toLocaleDateString('sv-SE');
@@ -17,13 +19,17 @@ export default function App() {
   const [data, setData] = useState<AppData | null>(null);
   const [view, setView] = useState<View>({ type: 'tabs', tab: 'home' });
   useEffect(() => { loadData().then(setData); }, []);
-  async function update(next: AppData) { await saveData(next); setData(next); }
+  async function update(next: AppData) { setData(await saveData(next)); }
+  async function updateNutrition(change: (current: NutritionLog) => NutritionLog) {
+    setData(await updateData(current => ({ ...current, nutrition: change(current.nutrition ?? emptyNutritionLog) })));
+  }
   if (!data) return <main className="loading"><Activity className="spin" /><span>正在打开健身日志…</span></main>;
   const goTab = (tab: Tab) => setView({ type: 'tabs', tab });
   return <div className="app-shell">
     {view.type === 'tabs' && <>
       {view.tab === 'home' && <Dashboard data={data} navigate={setView} />}
       {view.tab === 'history' && <History data={data} navigate={setView} />}
+      {view.tab === 'nutrition' && <NutritionDiary log={data.nutrition ?? emptyNutritionLog} update={updateNutrition}/>}
       {view.tab === 'templates' && <Templates data={data} update={update} create={() => setView({ type: 'template' })} edit={(template) => setView({ type: 'template', template })} />}
       {view.tab === 'library' && <ExerciseLibrary data={data} update={update} start={ex => setView({type:'edit', trainingType:'自定义', seedExercise:ex.id})} />}
       {view.tab === 'stats' && <Stats data={data} />}
@@ -31,9 +37,9 @@ export default function App() {
     </>}
     {view.type === 'choose' && <Choose data={data} back={() => goTab('home')} choose={(trainingType, templateId) => setView({ type: 'edit', trainingType, templateId })} />}
     {view.type === 'edit' && <Editor data={data} update={update} seedExercise={view.seedExercise} initial={view.training} type={view.trainingType} templateId={view.templateId} back={() => view.training ? setView({ type: 'detail', training: view.training }) : goTab('home')} save={async (training) => { const exists = data.trainings.some(t => t.id === training.id); const next = { ...data, trainings: exists ? data.trainings.map(t => t.id === training.id ? training : t) : [...data.trainings, training] }; await update(next); setView({ type: 'detail', training }); }} />}
-    {view.type === 'template' && <TemplateEditor data={data} update={update} initial={view.template} back={() => goTab('templates')} save={async (template) => { const exists = data.templates.some(t => t.id === template.id); const next = { ...data, templates: exists ? data.templates.map(t => t.id === template.id ? template : t) : [...data.templates, template] }; await saveData(next); setData(next); goTab('templates'); }} />}
+    {view.type === 'template' && <TemplateEditor data={data} update={update} initial={view.template} back={() => goTab('templates')} save={async (template) => { const exists = data.templates.some(t => t.id === template.id); const next = { ...data, templates: exists ? data.templates.map(t => t.id === template.id ? template : t) : [...data.templates, template] }; await update(next); goTab('templates'); }} />}
     {view.type === 'detail' && <Detail training={data.trainings.find(t => t.id === view.training.id) ?? view.training} back={() => goTab('history')} edit={(training) => setView({ type: 'edit', training })} remove={async (id) => { if (confirm('确定删除这次训练？')) { await update({ ...data, trainings: data.trainings.filter(t => t.id !== id) }); goTab('history'); } }} />}
-    {view.type === 'backup' && <Backup data={data} update={update} back={() => goTab('home')} />}
+    {view.type === 'backup' && <Backup data={data} update={async next => setData(await saveData(next, true))} back={() => goTab('home')} />}
   </div>;
 }
 
@@ -139,6 +145,57 @@ function TemplateEditor({data,update,initial,back,save}:{data:AppData;update:(d:
 
 function Stats({data}:{data:AppData}) { const now=today(),month=now.slice(0,7); const d=new Date(); d.setDate(d.getDate()-6); const weekStart=d.toLocaleDateString('sv-SE'); const counts=Object.entries(data.trainings.reduce<Record<string,number>>((a,t)=>(a[t.trainingType]=(a[t.trainingType]??0)+1,a),{})).sort((a,b)=>b[1]-a[1]); const months=Object.entries(data.trainings.reduce<Record<string,number>>((a,t)=>(a[t.date.slice(0,7)]=(a[t.date.slice(0,7)]??0)+1,a),{})).sort().slice(-6); const max=Math.max(1,...months.map(x=>x[1])); return <main><Header title="数据统计" subtitle="只看训练节奏，不制造数据焦虑"/><div className="stats-top"><Card className="total"><strong>{data.trainings.length}</strong><b>总训练次数</b></Card><div><Card><strong>{data.trainings.filter(t=>t.date>=weekStart).length}</strong><small>近 7 天</small></Card><Card><strong>{data.trainings.filter(t=>t.date.startsWith(month)).length}</strong><small>本月</small></Card></div></div><MuscleHistory data={data}/><h2>各部位训练比例</h2><Card className="bars">{counts.map(([name,count])=><div key={name}><span><b>{name}</b><small>{count} 次 · {Math.round(count/data.trainings.length*100)}%</small></span><i><em style={{width:`${count/data.trainings.length*100}%`}}/></i></div>)}</Card><h2>近 6 个月</h2><Card className="month-chart">{months.map(([m,c])=><div key={m}><b>{c}</b><i style={{height:`${Math.max(8,c/max*100)}px`}}/><small>{Number(m.slice(5))}月</small></div>)}</Card></main> }
 
-function Backup({data,update,back}:{data:AppData;update:(d:AppData)=>void;back:()=>void}) { const input=useRef<HTMLInputElement>(null); const stamp=today(); const exportJson=()=>download(`健身日志-${stamp}.json`,JSON.stringify(data,null,2),'application/json'); const csv=['日期,Day,训练类型,训练备注,动作,重量,组数,次数,动作备注',...data.trainings.flatMap(t=>t.exercises.length?t.exercises.map(e=>[t.date,t.dayNumber,t.trainingType,t.note,e.exerciseName,e.weight,e.sets,e.reps,e.note].map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')):[`${t.date},${t.dayNumber},${t.trainingType},${t.note},,,,,`])].join('\r\n'); const importFile=async(f?:File)=>{if(!f)return;try{const next=normalizeBackup(JSON.parse(await f.text()));if(confirm(`将用 ${next.trainings.length} 条记录替换当前数据，继续吗？`))await update(next)}catch(e){alert(e instanceof Error?e.message:'导入失败')}}; return <main><Header title="数据备份" subtitle="数据只保存在这台设备" back={back}/><Card className="backup-card hero-backup"><CloudDownload/><h2>完整 JSON 备份</h2><p>用于换机、恢复或从 Expo Go 迁移，包含全部训练、模板和动作技巧。</p><button className="primary" onClick={exportJson}><FileDown/>导出完整备份</button></Card><Card className="backup-card"><h2>CSV 明细</h2><p>可用 Excel 或 Numbers 查看和分析，不用于恢复。</p><button className="secondary" onClick={()=>download(`健身日志明细-${stamp}.csv`,`\uFEFF${csv}`,'text/csv')}><FileDown/>导出 CSV</button></Card><Card className="backup-card"><h2>恢复 JSON 备份</h2><p>支持本 PWA 及原生版健身日志导出的 JSON 文件。</p><input hidden ref={input} type="file" accept="application/json,.json" onChange={e=>importFile(e.target.files?.[0])}/><button className="secondary" onClick={()=>input.current?.click()}><Upload/>选择备份并导入</button></Card><p className="privacy">隐私说明：网站不上传训练数据。清除 Safari 网站数据会删除本机记录，请定期导出 JSON。</p></main> }
+function Backup({ data, update, back }: { data: AppData; update: (data: AppData) => Promise<void>; back: () => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const stamp = today();
+  const exportJson = () => download(`健身日志-${stamp}.json`, JSON.stringify(data, null, 2), 'application/json');
+  const csv = ['日期,Day,训练类型,训练备注,动作,重量,组数,次数,动作备注', ...data.trainings.flatMap(t =>
+    t.exercises.length
+      ? t.exercises.map(e => [t.date, t.dayNumber, t.trainingType, t.note, e.exerciseName, e.weight, e.sets, e.reps, e.note]
+        .map(value => `"${String(value).replaceAll('"', '""')}"`).join(','))
+      : [`${t.date},${t.dayNumber},${t.trainingType},${t.note},,,,,`]
+  )].join('\r\n');
 
-function Nav({active,go}:{active:Tab;go:(t:Tab)=>void}) { const items:[Tab,React.ReactNode,string][]=[['home',<Home/>,'首页'],['history',<CalendarDays/>,'历史'],['templates',<BookOpen/>,'模板'],['library',<Dumbbell/>,'动作库'],['stats',<BarChart3/>,'统计']]; return <nav>{items.map(([id,icon,label])=><button className={active===id?'active':''} key={id} onClick={()=>go(id)}>{icon}<span>{label}</span></button>)}</nav> }
+  async function importFile(file?: File) {
+    if (!file) return;
+    try {
+      const next = normalizeBackup(JSON.parse(await file.text()));
+      const nutrition = next.nutrition === undefined
+        ? '此备份不含饮食数据，将保留本机饮食记录和目标。'
+        : `将同时恢复 ${next.nutrition.entries.length} 条饮食记录和营养目标。`;
+      if (confirm(`将用备份中的 ${next.trainings.length} 条训练记录、模板和动作技巧替换当前数据。${nutrition}继续吗？`)) {
+        await update(next);
+      }
+    } catch (error) {
+      alert(error instanceof Error ? error.message : '导入失败');
+    } finally {
+      if (input.current) input.current.value = '';
+    }
+  }
+
+  return <main>
+    <Header title="数据备份" subtitle="数据只保存在这台设备" back={back}/>
+    <Card className="backup-card hero-backup"><CloudDownload/><h2>完整 JSON 备份</h2>
+      <p>用于换机或恢复，包含训练、模板、动作技巧、饮食记录和营养目标。</p>
+      <button className="primary" onClick={exportJson}><FileDown/>导出完整备份</button>
+    </Card>
+    <Card className="backup-card"><h2>训练 CSV 明细</h2><p>可用 Excel 或 Numbers 查看和分析，不用于恢复。</p>
+      <button className="secondary" onClick={() => download(`健身日志明细-${stamp}.csv`, `\uFEFF${csv}`, 'text/csv')}><FileDown/>导出 CSV</button>
+    </Card>
+    <Card className="backup-card"><h2>恢复 JSON 备份</h2><p>支持本 PWA 及原生版健身日志导出的 JSON 文件。</p>
+      <input hidden ref={input} type="file" accept="application/json,.json" onChange={event => importFile(event.target.files?.[0])}/>
+      <button className="secondary" onClick={() => input.current?.click()}><Upload/>选择备份并导入</button>
+    </Card>
+    <p className="privacy">训练和饮食保存在本机。清除 Safari 网站数据会删除本机记录，请定期导出 JSON。</p>
+  </main>;
+}
+
+function Nav({ active, go }: { active: Tab; go: (tab: Tab) => void }) {
+  const items = [['home', Home, '首页'], ['history', CalendarDays, '历史'], ['nutrition', Utensils, '饮食'],
+    ['templates', BookOpen, '模板'], ['library', Dumbbell, '动作库'], ['stats', BarChart3, '统计']] as const;
+  return <nav aria-label="主导航">{items.map(([id, Icon, label]) =>
+    <button type="button" className={active === id ? 'active' : ''} aria-current={active === id ? 'page' : undefined} key={id} onClick={() => go(id)}>
+      <Icon aria-hidden="true"/><span>{label}</span>
+    </button>
+  )}</nav>;
+}
