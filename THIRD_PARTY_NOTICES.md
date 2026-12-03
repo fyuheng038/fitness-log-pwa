@@ -15,3 +15,31 @@ No openGym code, exercise text, Gym visual images or animations are included. Ap
 Source: https://github.com/yuhonas/free-exercise-db
 
 The catalogue records each exercise's upstream source. scripts/media-manifest.json lists the pinned image URLs. No copyrighted Gym visual media from openGym is used.
+
+## 饮食照片识别
+
+- [TinyCLIP](https://github.com/microsoft/Cream/tree/main/TinyCLIP) 为 Microsoft 的 MIT 许可模型。本站使用 [ONNX Community 的量化导出](https://huggingface.co/onnx-community/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M-ONNX)，由 [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 在设备上运行。
+- [Tesseract.js](https://github.com/naptha/tesseract.js) 和简体中文、英文语言数据遵循 Apache 2.0 许可。
+
+TinyCLIP and ONNX Runtime Web are distributed under the following license.
+
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -23,8 +23,13 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,woff2,txt}'],
+        globIgnores: ['photo-models/**'],
         navigateFallback: '/index.html',
         runtimeCaching: [{
+          urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/photo-models/'),
+          handler: 'CacheFirst',
+          options: { cacheName: 'fitness-photo-models-v1', expiration: { maxEntries: 18, maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+        }, {
           urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/exercise-media/'),
           handler: 'CacheFirst',
           options: { cacheName: 'fitness-exercise-media-v1', expiration: { maxEntries: 96, maxAgeSeconds: 30 * 24 * 60 * 60, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },

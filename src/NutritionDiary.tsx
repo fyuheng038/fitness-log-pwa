@@ -2,9 +2,12 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Coffee, Moon, Plus, Sunrise, Sun } from 'lucide-react';
 import {
   chickenSizes, defaultPlate, emptyNutritionValues, estimatePlate, foodCatalog, forAmount,
-  meals, nutrients, plateName, riceSizes, sumNutrition,
-  type FoodEntry, type Meal, type Nutrient, type NutrientValues, type NutritionLog, type PlatePortions,
+  meals, nutrients, nutritionFromLabel, plateName, riceSizes, sumNutrition,
+  type EnergyUnit, type FoodEntry, type LabelBasis, type LabelPortion, type Meal, type Nutrient,
+  type NutrientValues, type NutritionLog, type PlatePortions,
 } from './nutrition';
+import NutritionPhoto from './NutritionPhoto';
+import type { RecognizedLabel } from './nutritionLabel';
 
 type Update = (change: (current: NutritionLog) => NutritionLog) => Promise<void>;
 type Screen = { type: 'day' } | { type: 'goals' } | { type: 'entry'; entry?: FoodEntry; meal: Meal };
@@ -110,6 +113,9 @@ function entryDetails(entry: FoodEntry) {
     entry.nutrition[key] === null ? [] : [`${label} ${format(entry.nutrition[key], key)} ${unit}`]);
   if (entry.source === 'catalog') details.unshift(`${number.format(entry.amount)} ${entry.unit}`);
   if (entry.source === 'estimate') details.unshift('餐点估算');
+  if (entry.source === 'label') {
+    details.unshift(`营养表 · ${number.format(entry.label.amount)} ${entry.label.basis === 'serving' ? '份' : entry.label.basis}`);
+  }
   return details.join(' · ');
 }
 
@@ -141,11 +147,12 @@ function NutritionSummary({ entries, goals, isToday, onGoals }: {
   </section>;
 }
 
-function NutrientFields({ values, setValue, targets = false }: {
-  values: Record<Nutrient, string>; setValue: (key: Nutrient, value: string) => void; targets?: boolean;
+function NutrientFields({ values, setValue, targets = false, energyUnit = 'kcal' }: {
+  values: Record<Nutrient, string>; setValue: (key: Nutrient, value: string) => void; targets?: boolean; energyUnit?: EnergyUnit;
 }) {
   return <div className="nutrition-pair">{nutrients.map(({ key, label, unit, limit }) =>
-    <label key={key}>{label}（{unit}）<input type="number" min={targets ? 0.1 : 0} max={limit} step="any" inputMode="decimal"
+    <label key={key}>{label}（{key === 'energy' ? energyUnit : unit}）<input type="number" min={targets ? 0.1 : 0}
+      max={key === 'energy' && energyUnit === 'kJ' ? 84000 : limit} step="any" inputMode="decimal"
       value={values[key]} onChange={event => setValue(key, event.target.value)}/></label>
   )}</div>;
 }
@@ -208,34 +215,64 @@ function PortionEditor({ portions, change }: { portions: PlatePortions; change: 
   </>;
 }
 
-function PhotoPreview() {
-  const [kind, setKind] = useState<'dish' | 'label'>('dish');
-  const [plate, setPlate] = useState<PlatePortions>({ ...defaultPlate, legs: 2 });
-  const [fraction, setFraction] = useState(1);
-  const packageGrams = 200;
-  const sampleLabel = { energy: 335 / 4.184, protein: 4, carbs: 9, fat: 3 };
+type LabelDraft = {
+  basis: LabelBasis | '';
+  energyUnit: EnergyUnit;
+  fields: Record<Nutrient, string>;
+  amount: string;
+  packageAmount: string;
+};
+
+function labelDraftFor(label: RecognizedLabel | LabelPortion): LabelDraft {
+  return {
+    basis: label.basis ?? '',
+    energyUnit: label.energyUnit,
+    fields: asFields(label.values),
+    amount: 'amount' in label ? label.amount.toString() : '',
+    packageAmount: label.packageAmount?.toString() ?? '',
+  };
+}
+
+function labelPortionFor(draft: LabelDraft): LabelPortion | null {
+  const { basis, energyUnit } = draft;
+  const amount = Number(draft.amount);
+  if (!basis || amount < 0.01 || amount > (basis === 'serving' ? 100 : 5000)) return null;
+  const values = asValues(draft.fields);
+  if (Object.values(values).every(value => value === null)) return null;
+  return { basis, energyUnit, amount, values, packageAmount: basis !== 'serving' && draft.packageAmount ? Number(draft.packageAmount) : undefined };
+}
+
+function LabelEditor({ draft, change }: { draft: LabelDraft; change: (draft: LabelDraft) => void }) {
+  const label = labelPortionFor(draft);
+  const packageAmount = Number(draft.packageAmount);
+  const unit = draft.basis === 'serving' ? '份' : draft.basis;
   return <>
-    <div className="nutrition-pair nutrition-options" role="group" aria-label="照片类型">
-      <button type="button" className="secondary nutrition-option" aria-pressed={kind === 'dish'} onClick={() => setKind('dish')}>拍餐盘</button>
-      <button type="button" className="secondary nutrition-option" aria-pressed={kind === 'label'} onClick={() => setKind('label')}>拍营养成分表</button>
-    </div>
-    <p className="nutrition-preview-note">拍照流程预览 · 使用示例结果</p>
-    {kind === 'dish' ? <>
-      <p className="muted">示例匹配到米饭、2 个鸡腿和配菜。</p>
-      <PortionEditor portions={plate} change={setPlate}/>
-    </> : <>
-      <table className="nutrition-label-table">
-        <caption>原味酸奶（示例）</caption>
-        <thead><tr><th scope="col">营养成分</th><th scope="col">每 100 g</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">能量</th><td>335 kJ</td></tr>
-          {nutrients.slice(1).map(({ key, label, unit }) => <tr key={key}><th scope="row">{label}</th><td>{sampleLabel[key]} {unit}</td></tr>)}
-        </tbody>
-      </table>
-      <label>实际吃了（整包 {packageGrams} g）<select value={fraction} onChange={event => setFraction(Number(event.target.value))}>
-        <option value={0.25}>四分之一包</option><option value={0.5}>半包</option><option value={1}>整包</option>
+    <div className="nutrition-pair">
+      <label>表格单位<select value={draft.basis} required onChange={event => change({
+        ...draft, basis: event.target.value as LabelDraft['basis'], amount: '', packageAmount: '',
+      })}>
+        <option value="" disabled>选择表上的单位</option>
+        <option value="g">每 100 g</option><option value="ml">每 100 ml</option><option value="serving">每份</option>
       </select></label>
-      <Readout values={forAmount(sampleLabel, fraction * packageGrams)}/>
+      <label>能量单位<select value={draft.energyUnit} onChange={event => change({ ...draft, energyUnit: event.target.value as EnergyUnit })}>
+        <option value="kJ">千焦（kJ）</option><option value="kcal">千卡（kcal）</option>
+      </select></label>
+    </div>
+    <NutrientFields values={draft.fields} energyUnit={draft.energyUnit} setValue={(key, value) =>
+      change({ ...draft, fields: { ...draft.fields, [key]: value } })}/>
+    {unit && <>
+      {draft.basis !== 'serving' && <div className="nutrition-label-portion">
+        <label>整包装净含量（{unit}，选填）<input type="number" min="0.01" max="5000" step="any" inputMode="decimal"
+          value={draft.packageAmount} onChange={event => change({ ...draft, packageAmount: event.target.value })}/></label>
+        {packageAmount >= 0.02 && packageAmount <= 5000 && <div className="nutrition-pair">
+          <button type="button" className="secondary" onClick={() => change({ ...draft, amount: (packageAmount / 2).toString() })}>吃了半包</button>
+          <button type="button" className="secondary" onClick={() => change({ ...draft, amount: draft.packageAmount })}>吃了整包</button>
+        </div>}
+      </div>}
+      <label>实际食用量（{unit}）<input type="number" min="0.01" max={draft.basis === 'serving' ? 100 : 5000}
+        step="any" inputMode="decimal" required value={draft.amount} onChange={event => change({ ...draft, amount: event.target.value })}/></label>
+      <h2>本次摄入</h2>
+      <Readout values={label ? nutritionFromLabel(label) : emptyNutritionValues}/>
     </>}
   </>;
 }
@@ -245,7 +282,9 @@ function FoodEditor({ date, meal: firstMeal, entry, update, done }: {
 }) {
   const initialFood = entry?.source === 'catalog'
     ? foodCatalog.find(food => food.id === entry.foodId && food.unit === entry.unit) : undefined;
-  const [mode, setMode] = useState<Mode>(!entry || entry.source === 'estimate' ? 'estimate' : initialFood ? 'catalog' : 'manual');
+  const [mode, setMode] = useState<Mode>(
+    entry?.source === 'label' ? 'photo' : !entry || entry.source === 'estimate' ? 'estimate' : initialFood ? 'catalog' : 'manual'
+  );
   const [meal, setMeal] = useState(firstMeal);
   const [portions, setPortions] = useState(entry?.source === 'estimate' ? entry.portions : defaultPlate);
   const [food, setFood] = useState(initialFood);
@@ -253,6 +292,8 @@ function FoodEditor({ date, meal: firstMeal, entry, update, done }: {
   const [query, setQuery] = useState('');
   const [name, setName] = useState(entry?.name ?? '');
   const [fields, setFields] = useState(() => asFields(entry?.nutrition ?? emptyNutritionValues));
+  const [labelDraft, setLabelDraft] = useState<LabelDraft | null>(entry?.source === 'label' ? labelDraftFor(entry.label) : null);
+  const [photoMatch, setPhotoMatch] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -261,7 +302,28 @@ function FoodEditor({ date, meal: firstMeal, entry, update, done }: {
   const amountNumber = Number(amount);
   const catalogValues = food && amountNumber >= 0.1 && amountNumber <= 5000
     ? forAmount(food.per100, amountNumber) : emptyNutritionValues;
-  const hasEntryForm = mode === 'estimate' || mode === 'manual' || (mode === 'catalog' && food);
+  const hasEntryForm = mode === 'estimate' || mode === 'manual' || (mode === 'catalog' && food) || (mode === 'photo' && labelDraft);
+
+  function choosePhotoFood(id: string) {
+    setPhotoMatch(true);
+    if (id === 'chicken-rice') {
+      setPortions(defaultPlate);
+      setMode('estimate');
+      return;
+    }
+    const match = foodCatalog.find(item => item.id === id);
+    if (match) {
+      setFood(match);
+      setAmount('');
+      setMode('catalog');
+    }
+  }
+
+  function readPhotoLabel(result: RecognizedLabel | null) {
+    setLabelDraft(result ? labelDraftFor(result) : null);
+    setError('');
+    if (result) setName(current => current.trim() || '包装食品');
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -274,6 +336,13 @@ function FoodEditor({ date, meal: firstMeal, entry, update, done }: {
       const unchanged = entry?.source === 'catalog' && entry.foodId === food.id && entry.amount === amountNumber;
       next = { ...common, source: 'catalog', name: food.name, foodId: food.id, unit: food.unit,
         amount: amountNumber, nutrition: unchanged ? entry.nutrition : catalogValues };
+    } else if (mode === 'photo' && labelDraft) {
+      const label = labelPortionFor(labelDraft);
+      if (!label || !name.trim()) {
+        setError('请核对食品名称、表格单位和食用量，并填写至少一项营养值。');
+        return;
+      }
+      next = { ...common, source: 'label', label, name: name.trim(), nutrition: nutritionFromLabel(label) };
     } else {
       const nutrition = asValues(fields);
       if (!name.trim() || Object.values(nutrition).every(value => value === null)) {
@@ -314,14 +383,23 @@ function FoodEditor({ date, meal: firstMeal, entry, update, done }: {
     <fieldset disabled={busy}>
       <div className="nutrition-pair nutrition-options" role="group" aria-label="记录方式">
         {modes.map(([key, label]) => <button type="button" className="secondary nutrition-option" key={key} aria-pressed={mode === key}
-          onClick={() => { setMode(key); setConfirmDelete(false); setError(''); }}>{label}</button>)}
+          onClick={() => { setMode(key); setPhotoMatch(false); setConfirmDelete(false); setError(''); }}>{label}</button>)}
       </div>
-      {mode !== 'photo' && <label>餐次<select value={meal} onChange={event => {
+      {(mode !== 'photo' || labelDraft) && <label>餐次<select value={meal} onChange={event => {
         const next = meals.find(item => item.key === event.target.value);
         if (next) setMeal(next.key);
       }}>{meals.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}</select></label>}
+      {photoMatch && <p className="nutrition-preview-note" role="status">{mode === 'estimate'
+        ? '已匹配鸡腿饭，请确认鸡腿数量和饭量。' : '已匹配常见食物，请填这次吃的份量。'}</p>}
       {mode === 'estimate' && <PortionEditor portions={portions} change={setPortions}/>}
-      {mode === 'photo' && <><PhotoPreview/><button type="button" className="secondary" onClick={() => done()}>完成预览</button></>}
+      {mode === 'photo' && <>
+        <NutritionPhoto startsWithLabel={labelDraft !== null} readLabel={readPhotoLabel} chooseFood={choosePhotoFood}/>
+        {labelDraft && <>
+          <h2 className="nutrition-photo-title">核对营养表</h2>
+          <label>食物或餐点名称<input required maxLength={60} value={name} onChange={event => setName(event.target.value)}/></label>
+          <LabelEditor draft={labelDraft} change={change => { setLabelDraft(change); setError(''); }}/>
+        </>}
+      </>}
       {mode === 'catalog' && (food ? <>
         <div className="between"><h2>{food.name}</h2><button type="button" className="text-button" onClick={() => setFood(undefined)}>更换食物</button></div>
         <label>食用量（{food.unit}）<input type="number" min="0.1" max="5000" step="any" inputMode="decimal" required value={amount} onChange={event => setAmount(event.target.value)}/></label>
@@ -344,7 +422,7 @@ function FoodEditor({ date, meal: firstMeal, entry, update, done }: {
       </>}
       {error && <p className="form-error" role="alert">{error}</p>}
       {hasEntryForm && <button type="submit" className="primary">{busy ? '正在处理…' : entry ? '保存修改' : mode === 'estimate' ? '记录这份估算' : '加入记录'}</button>}
-      {entry && mode !== 'photo' && (confirmDelete
+      {entry && (mode !== 'photo' || labelDraft) && (confirmDelete
         ? <div className="nutrition-pair">
           <button type="button" className="secondary" onClick={() => setConfirmDelete(false)}>取消删除</button>
           <button type="button" className="danger" onClick={remove}>确认删除记录</button>

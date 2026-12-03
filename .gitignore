@@ -12,3 +12,5 @@ Thumbs.db
 backups/
 change-backups/
 src/historySeed.ts
+.photo-assets/
+public/photo-models/

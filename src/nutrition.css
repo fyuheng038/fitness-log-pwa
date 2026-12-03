@@ -101,11 +101,15 @@
   border: 1px solid #36412c; border-radius: 9px; background: #1b2415;
   color: #d3e9b0; padding: 8px 10px; font-size: 13px;
 }
-.nutrition-label-table { width: 100%; border-collapse: collapse; text-align: left; }
-.nutrition-label-table caption { font-weight: 730; text-align: left; margin-bottom: 5px; }
-.nutrition-label-table :is(th, td) { padding: 5px 4px; border-bottom: 1px solid #2a302c; }
-.nutrition-label-table :is(th, td):last-child { text-align: right; }
-.nutrition-label-table tbody th { color: #a1aba3; font-weight: 500; }
+.nutrition-form .nutrition-photo-action { min-height: 44px; font-size: 14px; }
+.nutrition-diary .nutrition-form .nutrition-photo-hint { font-size: 12px; }
+.nutrition-photo-preview {
+  display: block; width: 100%; max-height: 260px; object-fit: contain;
+  background: #151816; border: 1px solid #2a302c; border-radius: 13px;
+}
+.nutrition-label-portion { display: grid; gap: 8px; }
+.nutrition-label-portion .secondary { min-height: 44px; font-size: 14px; }
+.nutrition-photo-title { margin-top: 2px; }
 .app-shell > nav button { min-width: 0; min-height: 44px; padding: 2px; }
 @media (max-width: 360px) {
   .nutrition-diary .nutrition-header h1 { font-size: 28px; }
