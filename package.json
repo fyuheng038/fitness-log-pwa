@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "dev": "node scripts/prepare-photo-assets.mjs && vite --host 0.0.0.0",
+    "build": "node scripts/prepare-photo-assets.mjs && vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit"
@@ -19,7 +19,12 @@
     "lucide-react": "latest",
     "idb": "latest",
     "vite-plugin-pwa": "latest",
-    "workbox-window": "latest"
+    "workbox-window": "latest",
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "onnxruntime-web": "1.31.1",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
   },
   "devDependencies": {
     "@types/react": "latest",

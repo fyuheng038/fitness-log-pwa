@@ -31,10 +31,20 @@ type EntryDetails = {
   name: string;
   nutrition: NutrientValues;
 };
+export type LabelBasis = 'g' | 'ml' | 'serving';
+export type EnergyUnit = 'kJ' | 'kcal';
+export type LabelPortion = {
+  basis: LabelBasis;
+  energyUnit: EnergyUnit;
+  values: NutrientValues;
+  amount: number;
+  packageAmount?: number;
+};
 export type FoodEntry = EntryDetails & (
   { source: 'catalog'; foodId: string; amount: number; unit: 'g' | 'ml' } |
   { source: 'manual' } |
-  { source: 'estimate'; portions: PlatePortions }
+  { source: 'estimate'; portions: PlatePortions } |
+  { source: 'label'; label: LabelPortion }
 );
 export type NutritionLog = { entries: FoodEntry[]; goals: NutrientValues };
 export const emptyNutritionValues: NutrientValues = { energy: null, protein: null, carbs: null, fat: null };
@@ -100,6 +110,16 @@ export function estimatePlate(portions: PlatePortions): ReferenceValues {
   };
 }
 
+export function nutritionFromLabel({ basis, energyUnit, values, amount }: LabelPortion): NutrientValues {
+  const factor = basis === 'serving' ? amount : amount / 100;
+  return {
+    energy: values.energy === null ? null : values.energy * factor / (energyUnit === 'kJ' ? 4.184 : 1),
+    protein: values.protein === null ? null : values.protein * factor,
+    carbs: values.carbs === null ? null : values.carbs * factor,
+    fat: values.fat === null ? null : values.fat * factor,
+  };
+}
+
 export function sumNutrition(entries: readonly FoodEntry[]): {
   totals: NutrientValues;
   hasMissing: boolean;
@@ -133,7 +153,7 @@ function numberWithin(value: unknown, min: number, max: number): value is number
 
 function isValues(value: unknown, goals = false): value is NutrientValues {
   return isRecord(value) && nutrients.every(({ key, limit }) =>
-    value[key] === null || numberWithin(value[key], goals ? 0.1 : 0, goals ? limit : 100000)
+    value[key] === null || numberWithin(value[key], goals ? 0.1 : 0, goals ? limit : 2000000)
   );
 }
 
@@ -154,6 +174,13 @@ function isEntry(value: unknown): value is FoodEntry {
       return isRecord(portions) && (portions.legs === 1 || portions.legs === 2)
         && riceSizes.some(([grams]) => grams === portions.rice)
         && chickenSizes.some(([grams]) => grams === portions.chicken);
+    }
+    case 'label': {
+      const label = value.label;
+      return isRecord(label) && (label.basis === 'g' || label.basis === 'ml' || label.basis === 'serving')
+        && (label.energyUnit === 'kJ' || label.energyUnit === 'kcal') && isValues(label.values)
+        && numberWithin(label.amount, 0.01, label.basis === 'serving' ? 100 : 5000)
+        && (label.packageAmount === undefined || (label.basis !== 'serving' && numberWithin(label.packageAmount, 0.01, 5000)));
     }
     default:
       return false;
