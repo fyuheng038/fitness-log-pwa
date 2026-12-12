@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight, Coffee, Moon, Plus, Sunrise, Sun } from 'lucide-react';
+import { Camera, PenLine, Search, CookingPot, ChevronLeft, ChevronRight, Coffee, Moon, Plus, Sunrise, Sun } from 'lucide-react';
 import {
   chickenSizes, defaultPlate, emptyNutritionValues, estimatePlate, foodCatalog, forAmount,
   meals, nutrients, nutritionFromLabel, plateName, riceSizes, sumNutrition,
@@ -14,6 +14,7 @@ type Screen = { type: 'day' } | { type: 'goals' } | { type: 'entry'; entry?: Foo
 type Mode = 'estimate' | 'photo' | 'catalog' | 'manual';
 
 const mealIcons = { breakfast: Sunrise, lunch: Sun, dinner: Moon, snack: Coffee };
+const modeIcons = { estimate: CookingPot, photo: Camera, catalog: Search, manual: PenLine };
 const modes: [Mode, string][] = [['estimate', '估一餐'], ['photo', '拍照录入'], ['catalog', '搜索食物'], ['manual', '手动录入']];
 const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 1 });
 const integer = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 });
@@ -50,15 +51,15 @@ export default function NutritionDiary({ log, update }: { log: NutritionLog; upd
   const pickMeal = () => meals.find(meal => !dayEntries.some(entry => entry.meal === meal.key))?.key ?? 'snack';
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    title.current?.closest('main')?.scrollTo(0,0);
     title.current?.focus({ preventScroll: true });
   }, [screen.type]);
 
   return <main className="nutrition-diary">
     {screen.type === 'day' && <>
       <header className="header nutrition-header">
-        <div className="header-copy"><h1 tabIndex={-1} ref={title}>饮食记录</h1></div>
-        <button type="button" className="primary nutrition-main-action" onClick={() => setScreen({ type: 'entry', meal: pickMeal() })}><Plus size={18}/>记一笔</button>
+        <div className="header-copy"><h1 tabIndex={-1} ref={title}>饮食</h1></div>
+        <button type="button" className="text-button nutrition-main-action" onClick={() => setScreen({ type: 'entry', meal: pickMeal() })}><Plus size={18}/>记一笔</button>
       </header>
       <div className="card nutrition-date" aria-label="记录日期">
         <button type="button" className="icon-button" aria-label="前一天" onClick={() => setDate(previousOrNext(date, -1))}><ChevronLeft size={20}/></button>
@@ -95,9 +96,9 @@ export default function NutritionDiary({ log, update }: { log: NutritionLog; upd
     </>}
     {screen.type !== 'day' && <>
       <header className="header nutrition-editor-header">
-        <button type="button" className="icon-button" aria-label="返回饮食记录" onClick={() => goDay()}><ArrowLeft size={22}/></button>
+        <button type="button" className="icon-button" aria-label="返回饮食记录" onClick={() => goDay()}><ChevronLeft size={22}/></button>
         <div className="header-copy">
-          <h1 tabIndex={-1} ref={title}>{screen.type === 'goals' ? '每日营养目标' : screen.entry ? '编辑饮食记录' : '记一笔饮食'}</h1>
+          <h1 tabIndex={-1} ref={title}>{screen.type === 'goals' ? '每日营养目标' : screen.entry ? '编辑饮食记录' : '记一笔'}</h1>
           <p>{screen.type === 'goals' ? '填写想追踪的目标，其他项目可留空。' : dateText(date, today)}</p>
         </div>
       </header>
@@ -132,7 +133,7 @@ function NutritionSummary({ entries, goals, isToday, onGoals }: {
         <div className="nutrition-energy-value"><strong data-nutrient="energy">{format(totals.energy, 'energy')}</strong>
           <small>{goals.energy === null ? 'kcal' : `/ ${format(goals.energy, 'energy')} kcal`}</small></div>
       </div>
-      {ratio !== null && <div className="nutrition-ring" style={{ background: `conic-gradient(#b8f34a ${Math.min(100, ratio * 100)}%, #394333 0)` }}
+      {ratio !== null && <div className="nutrition-ring" style={{ background: `conic-gradient(var(--green) ${Math.min(100, ratio * 100)}%, var(--field) 0)` }}
         role="img" aria-label={`已记录热量为目标的 ${integer.format(ratio * 100)}%`}><span>{integer.format(ratio * 100)}%</span></div>}
     </div>
     <div className="nutrition-macros">
@@ -382,8 +383,11 @@ function FoodEditor({ date, meal: firstMeal, entry, update, done }: {
   return <form className="nutrition-form" onSubmit={submit}>
     <fieldset disabled={busy}>
       <div className="nutrition-pair nutrition-options" role="group" aria-label="记录方式">
-        {modes.map(([key, label]) => <button type="button" className="secondary nutrition-option" key={key} aria-pressed={mode === key}
-          onClick={() => { setMode(key); setPhotoMatch(false); setConfirmDelete(false); setError(''); }}>{label}</button>)}
+        {modes.map(([key, label]) => {
+          const Icon = modeIcons[key];
+          return <button type="button" className="secondary nutrition-option" key={key} aria-pressed={mode === key}
+          onClick={() => { setMode(key); setPhotoMatch(false); setConfirmDelete(false); setError(''); }}><Icon aria-hidden="true"/>{label}</button>;
+        })}
       </div>
       {(mode !== 'photo' || labelDraft) && <label>餐次<select value={meal} onChange={event => {
         const next = meals.find(item => item.key === event.target.value);

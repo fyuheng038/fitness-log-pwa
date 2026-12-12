@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronRight, Dumbbell, Plus, Search } from 'lucide-react';
 import type { AppData, DemoMedia, LibraryItem } from './types';
 import { addToTemplate, byId, catalog, equipmentOptions, filterCatalog, muscleNames, personalFor, resolveExercise, type CatalogExercise } from './catalog';
@@ -108,15 +108,21 @@ export function CatalogExplorer({ data, update, pick, start }: Shared & { pick?:
   const [muscle, setMuscle] = useState('');
   const [equipment, setEquipment] = useState('');
   const [selected, setSelected] = useState<string>();
+  const top=useRef<HTMLDivElement>(null)
+  const offset=useRef(0)
+  useLayoutEffect(()=>{
+    const pane=top.current?.closest('.modal-content, main')
+    if(pane) pane.scrollTop=selected?0:offset.current
+  },[selected])
   const ex = byId(selected);
   const results = filterCatalog(query, muscle, equipment);
-  if (ex) return <ExerciseDetails key={ex.id} exercise={ex} data={data} update={update} back={() => setSelected(undefined)} pick={pick} start={start}/>;
-  return <section className="catalog-explorer">
-    <div className="card explorer-hero"><div className="explorer-copy"><span className="eyebrow">认识你的训练</span><h2>从肌肉<br/>找到动作<span>。</span></h2><p>24 个常用动作<br/>中文要点 · 分解图</p></div><BodyMap selected={muscle} onSelect={setMuscle}/></div>
+  if (ex) return <div ref={top}><ExerciseDetails key={ex.id} exercise={ex} data={data} update={update} back={() => setSelected(undefined)} pick={pick} start={start}/></div>;
+  return <section className="catalog-explorer" ref={top}>
+    <div className="card explorer-hero"><div className="explorer-copy"><h2>按部位查找</h2><p>轻点肌肉，查看<br/>对应动作和要点。</p></div><BodyMap selected={muscle} onSelect={setMuscle}/></div>
     <div className="search"><Search/><input aria-label="搜索标准动作" placeholder="搜索动作、器械或肌群" value={query} onChange={e => setQuery(e.target.value)}/></div>
     <div className="catalog-filters"><label>肌肉部位<select value={muscle} onChange={e => setMuscle(e.target.value)}><option value="">全部部位</option>{Object.entries(muscleNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label><label>训练器械<select value={equipment} onChange={e => setEquipment(e.target.value)}><option value="">全部器械</option>{equipmentOptions.map(e => <option key={e}>{e}</option>)}</select></label></div>
     <div className="section-line"><h2>{muscle ? muscleNames[muscle] + '动作' : '探索动作'} <small>{results.length}</small></h2>{(muscle || equipment || query) && <button type="button" className="text-button" onClick={() => { setMuscle(''); setEquipment(''); setQuery(''); }}>清除筛选</button>}</div>
-    <div className="catalog-list">{results.map(exercise => <button type="button" className="card catalog-item" key={exercise.id} onClick={() => setSelected(exercise.id)}><img src={exercise.images[0]} loading="lazy" alt=""/><span><b>{exercise.name}</b><small>{exercise.equipment} · {exercise.primary.map(m => muscleNames[m]).join('、')}</small></span><ChevronRight size={18}/></button>)}</div>
+    <div className="catalog-list">{results.map(exercise => <button type="button" className="card catalog-item" key={exercise.id} onClick={() => {offset.current=top.current?.closest('.modal-content, main')?.scrollTop??0;setSelected(exercise.id)}}><img src={exercise.images[0]} loading="lazy" alt=""/><span><b>{exercise.name}</b><small>{exercise.equipment} · {exercise.primary.map(m => muscleNames[m]).join('、')}</small></span><ChevronRight size={18}/></button>)}</div>
     {!results.length && <div className="card empty-state"><Dumbbell/><h3>暂无符合条件的动作</h3><p>试试其他部位、器械或更短的关键词。</p></div>}
     <p className="fine-print attribution">人体图：<a href="https://github.com/melihcolpan/MuscleMap" target="_blank" rel="noreferrer">MuscleMap</a> · <a href="/MuscleMap-LICENSE.txt" target="_blank" rel="noreferrer">MIT</a></p>
   </section>;
@@ -126,11 +132,11 @@ export function ExercisePicker({ close, pick, ...shared }: Shared & { close: () 
   return <Modal close={close} title="从动作库选择" fillOnMobile><CatalogExplorer {...shared} pick={ex => { pick(ex); close(); }}/></Modal>;
 }
 
-export default function ExerciseLibrary({ data, update, start }: Shared & { start: (ex: CatalogExercise) => void }) {
+export default function ExerciseLibrary({ data, update, start, switcher }: Shared & { switcher:React.ReactNode; start: (ex: CatalogExercise) => void }) {
   const [tab, setTab] = useState<'explore' | 'mine'>('explore');
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<LibraryItem | 'new'>();
-  return <main className="library-page"><header className="header"><div className="header-copy"><h1>动作库</h1><p>找到动作，也留下自己的训练经验</p></div><button type="button" className="round" aria-label="新建我的动作" onClick={() => setEditing('new')}><Plus/></button></header>
+  return <main className="library-page"><header className="header"><div className="header-copy"><h1>训练</h1></div><button type="button" className="icon-button" aria-label="新建我的动作" onClick={() => setEditing('new')}><Plus/></button></header>{switcher}
     <div className="segmented library-tabs"><button type="button" aria-pressed={tab === 'explore'} onClick={() => setTab('explore')}>探索动作</button><button type="button" aria-pressed={tab === 'mine'} onClick={() => setTab('mine')}>我的动作 · {data.library.length}</button></div>
     {tab === 'explore' ? <CatalogExplorer data={data} update={update} start={start}/> : <><div className="search"><Search/><input aria-label="搜索我的动作" value={query} placeholder="搜索动作或我的技巧" onChange={e => setQuery(e.target.value)}/></div><div className="stack">{data.library.filter(item => `${item.exerciseName} ${item.personalNote}`.includes(query)).map(item => { const standard = resolveExercise(item); return <button type="button" className="card personal-item" key={item.id} onClick={() => setEditing(item)}><div className="between"><h3>{item.exerciseName}</h3><ChevronRight size={18}/></div><p>{item.personalNote || '添加自己的动作技巧'}</p><small>{standard ? `已关联：${standard.name}` : '未关联标准动作 · 可手动选择'}</small></button>; })}</div>{!data.library.length && <p className="empty-state">还没有个人动作，点击右上角 ＋ 新建。</p>}</>}
     {editing && <Modal close={() => setEditing(undefined)} title={editing === 'new' ? '新建我的动作' : '编辑我的动作'}><PersonalFields data={data} update={update} item={editing === 'new' ? undefined : editing}/></Modal>}
