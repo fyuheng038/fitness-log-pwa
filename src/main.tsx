@@ -3,8 +3,9 @@ import ReactDOM from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import './style.css';
+import './library.css';
+import './nutrition.css';
+import './quiet.css';
 
 registerSW({ immediate: true });
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
-import './library.css';
-import './nutrition.css';
