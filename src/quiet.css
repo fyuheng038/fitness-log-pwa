@@ -77,6 +77,8 @@ body {
 .app-shell {
   position: relative;
   height: 100%;
+  /* Reserve the status bar outside the scrollport so sticky controls start at zero. */
+  padding-top: var(--top);
   min-height: 0;
   max-width: none;
   background: none;
@@ -89,7 +91,7 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  padding: var(--top) 4.6% calc(36px + var(--bot));
+  padding: 0 4.6% calc(36px + var(--bot));
   scroll-padding: 86px 0 110px;
 }
 .app-shell > main:has(~ nav) {
@@ -193,7 +195,7 @@ label,
 .nutrition-diary .nutrition-editor-header {
   align-items: center;
   position: sticky;
-  top: var(--top);
+  top: 0;
   z-index: 5;
   padding: 14px 0 18px;
   pointer-events: none;
@@ -674,7 +676,7 @@ textarea {
 .subnav {
   margin-bottom: 18px;
   position: sticky;
-  top: calc(6px + var(--top));
+  top: 6px;
   z-index: 4;
 }
 .library-tabs {
