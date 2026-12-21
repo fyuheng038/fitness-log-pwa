@@ -101,7 +101,7 @@ export default function NutritionPhoto({ startsWithLabel, readLabel, chooseFood 
             <strong>{title}</strong><span className="nutrition-row-energy">核对份量 ›</span>
           </button>;
         })}
-      </> : <p className="muted">这张照片里没有把握匹配食物库。可以重拍，或用「搜索食物」「估一餐」继续记录。</p>}
+      </> : <p className="muted">这张照片里没有把握匹配食物库。可以重拍，或在「常吃」里搜索食物继续记录。</p>}
     </div>}
   </>;
 }

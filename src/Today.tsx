@@ -1,3 +1,4 @@
+import { goalsFor } from './diary';
 import { Check, ChevronRight, CloudDownload, Dumbbell, Play, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { nutrients, sumNutrition, emptyNutritionLog } from './nutrition';
@@ -37,7 +38,8 @@ export default function Today({
   const gap = latest ? Math.max(0, Math.round((Date.parse(today) - Date.parse(latest.date)) / 86400000)) : 0;
   const dates = Array.from({ length: 7 }, (_, i) => day(6 - i));
   const recent = dates.map((d) => data.trainings.find((t) => t.date === d));
-  const { entries, goals } = data.nutrition ?? emptyNutritionLog;
+  const goals = goalsFor(data, today);
+  const { entries } = data.nutrition ?? emptyNutritionLog;
   const { totals, hasMissing } = sumNutrition(entries.filter((e) => e.date === today));
   const pct = (k: keyof typeof totals) => (goals[k] ? Math.min(1, (totals[k] ?? 0) / goals[k]!) : 0);
   const fmt = (v: number | null) =>

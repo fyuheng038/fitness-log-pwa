@@ -6,6 +6,7 @@ import './style.css';
 import './library.css';
 import './nutrition.css';
 import './quiet.css';
+import './dining.css';
 
 registerSW({ immediate: true });
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

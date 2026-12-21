@@ -53,7 +53,7 @@ export default function App() {
     {view.type === 'tabs' && <>
       {view.tab === 'home' && <Today data={data} navigate={setView} dark={dark} toggle={toggleTheme}/>}
       {view.tab === 'history' && <History go={goTab} data={data} navigate={setView} />}
-      {view.tab === 'nutrition' && <NutritionDiary log={data.nutrition ?? emptyNutritionLog} update={updateNutrition}/>}
+      {view.tab === 'nutrition' && <NutritionDiary data={data} dark={dark} toggle={toggleTheme} update={updateNutrition}/>}
       {view.tab === 'templates' && <Templates go={goTab} data={data} start={t=>setView({type:'edit',origin:'templates',trainingType:t.templateName,templateId:t.id})} create={() => setView({ type: 'template' })} edit={(template) => setView({ type: 'template', template })} />}
       {view.tab === 'library' && <ExerciseLibrary switcher={<Switch active="library" go={goTab}/>} data={data} update={update} start={ex => setView({type:'edit',origin:'library',trainingType:'自定义', seedExercise:ex.id})} />}
       {view.tab === 'stats' && <Stats go={goTab} data={data} />}
