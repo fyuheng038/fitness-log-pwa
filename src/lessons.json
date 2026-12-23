@@ -1,0 +1,1237 @@
+{
+  "Dumbbell_Bench_Press": {
+    "steps": [
+      {
+        "title": "准备",
+        "tag": "肩胛靠稳",
+        "cue": "双脚踩稳，头、肩背和臀部贴凳，双手把哑铃稳在胸部上方。",
+        "x": 34,
+        "y": 68,
+        "at": 0.3
+      },
+      {
+        "title": "下放",
+        "tag": "手腕中立",
+        "cue": "吸气慢慢下放，哑铃分开滑向胸侧，手背与前臂连成直线。",
+        "x": 46,
+        "y": 37,
+        "at": 1.48
+      },
+      {
+        "title": "底部",
+        "tag": "控制深度",
+        "cue": "从头侧看，手腕大致在肘上方。到肩部舒适的位置就停，不硬压。",
+        "x": 38,
+        "y": 56,
+        "at": 2.43
+      },
+      {
+        "title": "推起",
+        "tag": "双侧同步",
+        "cue": "呼气伸肘，双臂向上推回胸前，稳住后再开始下一次。",
+        "x": 46,
+        "y": 40,
+        "at": 3.37
+      }
+    ],
+    "issues": [
+      "wrist",
+      "stack",
+      "butt"
+    ],
+    "muscles": [
+      "chest",
+      "front",
+      "triceps"
+    ],
+    "duration": 5.38,
+    "angle": "头侧推起",
+    "source": "https://commons.wikimedia.org/wiki/File:Video_showing_how_to_perform_the_dumbbell_bench_press_and_the_dumbbell_incline_bench_press.webm",
+    "author": "Gantner626",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://commons.wikimedia.org/wiki/File:Video_showing_how_to_perform_the_dumbbell_bench_press_and_the_dumbbell_incline_bench_press.webm"
+  },
+  "Barbell_Bench_Press_-_Medium_Grip": {
+    "steps": [
+      {
+        "title": "就位",
+        "tag": "握稳杠铃",
+        "cue": "设置好保护杆或请人保护。肩背和臀部贴凳，全握杠铃，稳住再出架。",
+        "x": 40,
+        "y": 48,
+        "at": 0.14
+      },
+      {
+        "title": "下杠",
+        "tag": "落向胸前",
+        "cue": "吸气，屈肘把杠铃缓缓降向胸骨中下段，手腕不要向后折。",
+        "x": 34,
+        "y": 41,
+        "at": 0.72
+      },
+      {
+        "title": "近胸",
+        "tag": "不弹胸",
+        "cue": "接近胸部时稳住，前臂接近垂直，不靠胸口反弹。",
+        "x": 35,
+        "y": 55,
+        "at": 1.35
+      },
+      {
+        "title": "推回",
+        "tag": "沿原路推回",
+        "cue": "呼气推回肩上方，保持杠铃两端等高。结束时确认两侧都已挂稳。",
+        "x": 36,
+        "y": 45,
+        "at": 1.81
+      }
+    ],
+    "issues": [
+      "wrist",
+      "level",
+      "butt"
+    ],
+    "muscles": [
+      "chest",
+      "front",
+      "triceps"
+    ],
+    "duration": 2.43,
+    "angle": "脚侧",
+    "source": "https://wger.de/media/exercise-video/73/636fc5a2-b156-4de7-9c1a-6f9ff8a74ccb.MP4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/73/332ccc3a-dd4d-4f75-b8b3-ef9dac393f66.mp4"
+  },
+  "Incline_Dumbbell_Press": {
+    "steps": [
+      {
+        "title": "靠稳",
+        "tag": "上背贴凳",
+        "cue": "调成低上斜角，脚掌踩实，上背靠稳，哑铃在上胸上方。",
+        "x": 51,
+        "y": 55,
+        "at": 0.14
+      },
+      {
+        "title": "下放",
+        "tag": "落向上胸",
+        "cue": "双肘向斜下方打开，吸气让哑铃缓慢落到上胸两侧。",
+        "x": 31,
+        "y": 38,
+        "at": 0.83
+      },
+      {
+        "title": "停稳",
+        "tag": "腕肘对齐",
+        "cue": "保持手腕在肘上方。肩膀开始向前卷时就缩短下放距离。",
+        "x": 25,
+        "y": 55,
+        "at": 1.53
+      },
+      {
+        "title": "上推",
+        "tag": "向上推稳",
+        "cue": "呼气向上推，两侧自然靠近，避免为了碰哑铃而耸肩。",
+        "x": 68,
+        "y": 32,
+        "at": 2.19
+      }
+    ],
+    "issues": [
+      "stack",
+      "shrug",
+      "wrist"
+    ],
+    "muscles": [
+      "upperChest",
+      "front",
+      "triceps"
+    ],
+    "duration": 2.82,
+    "angle": "",
+    "source": "https://wger.de/media/exercise-video/537/e8987644-a057-43e4-a404-b9794dfe23ad.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": ""
+  },
+  "Machine_Bench_Press": {
+    "steps": [
+      {
+        "title": "就位",
+        "tag": "调整握位",
+        "cue": "按器械结构调整靠背或座椅，让握把对准胸部。示范使用平卧式推胸器。",
+        "x": 50,
+        "y": 60,
+        "at": 0.14
+      },
+      {
+        "title": "回程",
+        "tag": "肩背贴垫",
+        "cue": "双手握牢，屈肘让把手缓慢回到胸旁，肩背不离垫。",
+        "x": 35,
+        "y": 47,
+        "at": 0.77
+      },
+      {
+        "title": "停稳",
+        "tag": "握把近胸",
+        "cue": "手腕顺着前臂，肩前侧舒适就够了，不让负重拉着肩膀往后。",
+        "x": 34,
+        "y": 59,
+        "at": 1.33
+      },
+      {
+        "title": "推出",
+        "tag": "同步推开",
+        "cue": "沿器械轨道推开握把，双侧均匀发力，末端不要猛撞限位。",
+        "x": 62,
+        "y": 37,
+        "at": 1.86
+      }
+    ],
+    "issues": [
+      "wrist",
+      "butt",
+      "level"
+    ],
+    "muscles": [
+      "chest",
+      "front",
+      "triceps"
+    ],
+    "duration": 2.23,
+    "angle": "",
+    "source": "https://wger.de/media/exercise-video/1694/f6e35627-9e39-4feb-92be-21e7837afe0c.MP4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": ""
+  },
+  "Butterfly": {
+    "steps": [
+      {
+        "title": "展开",
+        "tag": "手柄齐胸",
+        "cue": "调好座椅，让握把大致齐胸。后背贴靠垫，双肘保持轻微弯曲。",
+        "x": 27,
+        "y": 49,
+        "at": 0.14
+      },
+      {
+        "title": "内收",
+        "tag": "肘微屈",
+        "cue": "想象环抱一棵树，让两侧上臂沿弧线靠拢，肘角基本不变。",
+        "x": 37,
+        "y": 53,
+        "at": 1.5
+      },
+      {
+        "title": "合拢",
+        "tag": "胸前合拢",
+        "cue": "握把接近时稳住，胸部收紧，肩膀不往耳朵方向抬。",
+        "x": 51,
+        "y": 53,
+        "at": 2.57
+      },
+      {
+        "title": "还原",
+        "tag": "缓慢打开",
+        "cue": "沿原弧线打开，胸部有牵拉感就停，不把肩关节硬拉到身后。",
+        "x": 71,
+        "y": 54,
+        "at": 3.7
+      }
+    ],
+    "issues": [
+      "shrug",
+      "bend",
+      "wrist"
+    ],
+    "muscles": [
+      "chest",
+      "front"
+    ],
+    "duration": 4.68,
+    "angle": "",
+    "source": "https://commons.wikimedia.org/wiki/File:누구나_가슴운동을_해야_한다!_헬스장_기구_펙_덱_플라이_&_리어_델토이드_How_to_do_Pec_dec_fly_and_rear_deltoid.webm",
+    "author": "심으뜸의 마이너스 라이프",
+    "license": "CC BY 3.0",
+    "altSource": ""
+  },
+  "Pushups": {
+    "steps": [
+      {
+        "title": "支撑",
+        "tag": "手掌撑稳",
+        "cue": "手掌略宽于肩，指尖朝前。腹部和臀部收紧，双脚向后蹬稳。",
+        "x": 50,
+        "y": 49,
+        "at": 0.14
+      },
+      {
+        "title": "下降",
+        "tag": "身体成线",
+        "cue": "屈肘让胸部和髋部一起下降，肘尖向斜后方，头颈顺着背部。",
+        "x": 56,
+        "y": 55,
+        "at": 1.16
+      },
+      {
+        "title": "近地",
+        "tag": "胸口近地",
+        "cue": "在能维持身体直线的低位停稳，别用下巴抢先够地面。",
+        "x": 53,
+        "y": 68,
+        "at": 2.39
+      },
+      {
+        "title": "撑起",
+        "tag": "整体推起",
+        "cue": "双手推地，胸与髋一起回到高位。角度切换后看左右手是否同时用力。",
+        "x": 69,
+        "y": 65,
+        "at": 4.97
+      }
+    ],
+    "issues": [
+      "sag",
+      "neck",
+      "flare"
+    ],
+    "muscles": [
+      "chest",
+      "triceps",
+      "front",
+      "abs"
+    ],
+    "duration": 5.93,
+    "angle": "",
+    "source": "https://www.dvidshub.net/video/590723/follow-me-fitness-normal-base-push-up",
+    "author": "Cpl. David Delgadillo, 2nd Marine Division / DVIDS",
+    "license": "Public domain",
+    "altSource": ""
+  },
+  "One-Arm_Dumbbell_Row": {
+    "steps": [
+      {
+        "title": "支撑",
+        "tag": "躯干稳定",
+        "cue": "一手撑稳，双脚分开，屈髋俯身，另一手自然垂下哑铃。",
+        "x": 47,
+        "y": 54,
+        "at": 0.14
+      },
+      {
+        "title": "后拉",
+        "tag": "肘向髋走",
+        "cue": "用肘带动哑铃向髋侧移动，胸口保持朝下，别随哑铃翻身。",
+        "x": 52,
+        "y": 59,
+        "at": 0.47
+      },
+      {
+        "title": "收紧",
+        "tag": "肩不耸起",
+        "cue": "手肘接近躯干时短暂停住，肩膀远离耳朵，不强求把肘拉得更高。",
+        "x": 56,
+        "y": 44,
+        "at": 1.05
+      },
+      {
+        "title": "放回",
+        "tag": "放长手臂",
+        "cue": "控制伸肘，肩胛自然向前滑，保持腰背稳定。两侧分别练习。",
+        "x": 50,
+        "y": 68,
+        "at": 1.63
+      }
+    ],
+    "issues": [
+      "spine",
+      "shrug",
+      "wrist"
+    ],
+    "muscles": [
+      "lat",
+      "biceps",
+      "rear"
+    ],
+    "duration": 2.12,
+    "angle": "",
+    "source": "https://wger.de/media/exercise-video/81/e77555c7-8165-44c9-904d-2007471d8232.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": ""
+  },
+  "Seated_Cable_Rows": {
+    "steps": [
+      {
+        "title": "坐稳",
+        "tag": "脚蹬踏板",
+        "cue": "坐稳踩住踏板，双膝稍屈，双臂前伸，脊柱保持自然曲线。",
+        "x": 51,
+        "y": 41,
+        "at": 0.14
+      },
+      {
+        "title": "拉近",
+        "tag": "肘向后走",
+        "cue": "肩胛向后滑，肘贴近身体，沿水平方向把手柄拉向腹部。",
+        "x": 47,
+        "y": 51,
+        "at": 0.48
+      },
+      {
+        "title": "夹背",
+        "tag": "靠近腹部",
+        "cue": "手柄接近躯干时停一下，不要靠大幅后仰把最后一段拉完。",
+        "x": 53,
+        "y": 56,
+        "at": 0.93
+      },
+      {
+        "title": "前送",
+        "tag": "控制回程",
+        "cue": "缓慢伸肘，把手柄送回去。允许肩胛前移，但不要弓腰。",
+        "x": 43,
+        "y": 52,
+        "at": 1.66
+      }
+    ],
+    "issues": [
+      "lean",
+      "spine",
+      "shrug"
+    ],
+    "muscles": [
+      "lat",
+      "biceps",
+      "rear"
+    ],
+    "duration": 2.53,
+    "angle": "斜侧",
+    "source": "https://wger.de/media/exercise-video/512/ab5212dc-7bd7-499e-9cc1-c6449948fe1b.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/1117/164a6d0d-dacf-44f3-81f1-8e74a35b0300.mp4"
+  },
+  "Wide-Grip_Lat_Pulldown": {
+    "steps": [
+      {
+        "title": "握杆",
+        "tag": "压垫固定",
+        "cue": "大腿压稳，双手略宽于肩握住横杆，胸口微抬，躯干略后倾。",
+        "x": 48,
+        "y": 38,
+        "at": 0.14
+      },
+      {
+        "title": "下拉",
+        "tag": "肘向下走",
+        "cue": "肘向下、向身体两侧移动，横杆始终从面前经过。",
+        "x": 56,
+        "y": 37,
+        "at": 0.83
+      },
+      {
+        "title": "近胸",
+        "tag": "拉向胸前",
+        "cue": "横杆靠近上胸就停，不要前伸脖子或把杆拉到颈后。",
+        "x": 66,
+        "y": 47,
+        "at": 1.98
+      },
+      {
+        "title": "上送",
+        "tag": "缓慢伸臂",
+        "cue": "控制伸肘，肩胛随之自然上转，不被配重突然拽起。",
+        "x": 61,
+        "y": 34,
+        "at": 3.05
+      }
+    ],
+    "issues": [
+      "behind",
+      "lean",
+      "wrist"
+    ],
+    "muscles": [
+      "lat",
+      "biceps",
+      "rear"
+    ],
+    "duration": 3.88,
+    "angle": "",
+    "source": "https://wger.de/media/exercise-video/355/f4e760e3-bc34-4aa1-a1b4-650a07338377.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": ""
+  },
+  "Dumbbell_Shoulder_Press": {
+    "steps": [
+      {
+        "title": "就位",
+        "tag": "背靠稳",
+        "cue": "后背贴稳靠垫，哑铃放在肩侧，手肘略朝前，脚掌踩稳。",
+        "x": 54,
+        "y": 57,
+        "at": 0.14
+      },
+      {
+        "title": "上推",
+        "tag": "前臂托稳",
+        "cue": "呼气向上推，手腕在肘上方，肋骨不向前翻。",
+        "x": 33,
+        "y": 36,
+        "at": 0.46
+      },
+      {
+        "title": "顶端",
+        "tag": "头顶平衡",
+        "cue": "把哑铃稳在头顶上方，允许肩胛自然上转，不用碰撞哑铃。",
+        "x": 67,
+        "y": 14,
+        "at": 0.93
+      },
+      {
+        "title": "下放",
+        "tag": "回到肩侧",
+        "cue": "控制哑铃回到肩侧，降到能保持平衡且肩部舒适的位置。",
+        "x": 72,
+        "y": 43,
+        "at": 1.4
+      }
+    ],
+    "issues": [
+      "stack",
+      "ribs",
+      "level"
+    ],
+    "muscles": [
+      "deltoids",
+      "triceps"
+    ],
+    "duration": 1.89,
+    "angle": "正面",
+    "source": "https://wger.de/media/exercise-video/567/73530bff-ee9d-4334-b62a-c91ba8357f0e.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/567/ba7c85db-40f6-4dde-87f2-c44bc4ff2616.mp4"
+  },
+  "Side_Lateral_Raise": {
+    "steps": [
+      {
+        "title": "站稳",
+        "tag": "肘微屈",
+        "cue": "双脚站稳，哑铃垂在身体两侧，保持肘部微屈。",
+        "x": 49,
+        "y": 49,
+        "at": 0.14
+      },
+      {
+        "title": "侧举",
+        "tag": "肘带动",
+        "cue": "上臂带动手肘向两侧略靠前抬起，躯干不要前后摆动。",
+        "x": 67,
+        "y": 50,
+        "at": 0.44
+      },
+      {
+        "title": "停稳",
+        "tag": "略低于肩",
+        "cue": "到接近肩高或更低的舒适高度停住，拇指自然朝前或略向上。",
+        "x": 77,
+        "y": 38,
+        "at": 0.82
+      },
+      {
+        "title": "回落",
+        "tag": "缓慢下放",
+        "cue": "沿原路慢慢落下，避免哑铃自由坠落或借反弹开始下一次。",
+        "x": 66,
+        "y": 58,
+        "at": 1.25
+      }
+    ],
+    "issues": [
+      "shrug",
+      "lean",
+      "bend"
+    ],
+    "muscles": [
+      "middle",
+      "traps"
+    ],
+    "duration": 1.7,
+    "angle": "",
+    "source": "https://wger.de/media/exercise-video/348/db747ec0-6f38-4735-a0e4-5e5048a7536c.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": ""
+  },
+  "Dumbbell_Bicep_Curl": {
+    "steps": [
+      {
+        "title": "站稳",
+        "tag": "上臂贴身",
+        "cue": "站直，哑铃垂于体侧，上臂自然贴近肋骨。",
+        "x": 48,
+        "y": 45,
+        "at": 0.14
+      },
+      {
+        "title": "弯举",
+        "tag": "屈肘上举",
+        "cue": "屈肘抬起哑铃，掌心逐渐转向自己，肘部不要抢先抬起。",
+        "x": 45,
+        "y": 58,
+        "at": 0.47
+      },
+      {
+        "title": "顶端",
+        "tag": "手腕中立",
+        "cue": "前臂靠近上臂时停稳，手背顺着前臂，不靠折腕增加高度。",
+        "x": 44,
+        "y": 47,
+        "at": 0.78
+      },
+      {
+        "title": "还原",
+        "tag": "控制伸肘",
+        "cue": "缓慢伸肘回到起点，躯干保持安静，不用惯性甩动哑铃。",
+        "x": 47,
+        "y": 62,
+        "at": 1.25
+      }
+    ],
+    "issues": [
+      "elbow",
+      "lean",
+      "wrist"
+    ],
+    "muscles": [
+      "biceps",
+      "forearm"
+    ],
+    "duration": 1.85,
+    "angle": "交替弯举",
+    "source": "https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/1192/83e33344-7543-4e0f-81b4-43990d38e7f3.mp4"
+  },
+  "EZ-Bar_Curl": {
+    "steps": [
+      {
+        "title": "握杆",
+        "tag": "对称握杆",
+        "cue": "双手对称握住曲杆的斜握位，选择让手腕自然的角度，站稳。",
+        "x": 48,
+        "y": 78,
+        "at": 0.14
+      },
+      {
+        "title": "上举",
+        "tag": "肘留在体侧",
+        "cue": "保持上臂靠近身体两侧，屈肘把曲杆向胸前带起。",
+        "x": 43,
+        "y": 65,
+        "at": 0.55
+      },
+      {
+        "title": "收紧",
+        "tag": "不折手腕",
+        "cue": "前臂接近上臂时收紧，不要耸肩或把肘部向前送。",
+        "x": 51,
+        "y": 51,
+        "at": 1.06
+      },
+      {
+        "title": "下放",
+        "tag": "慢慢伸肘",
+        "cue": "控制杠铃落回大腿前，别用髋部顶杠借力。",
+        "x": 57,
+        "y": 62,
+        "at": 1.58
+      }
+    ],
+    "issues": [
+      "wrist",
+      "elbow",
+      "lean"
+    ],
+    "muscles": [
+      "biceps",
+      "forearm"
+    ],
+    "duration": 2.17,
+    "angle": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+    "author": "Colossus Fitness",
+    "license": "CC BY 3.0",
+    "altSource": ""
+  },
+  "Triceps_Pushdown_-_Rope_Attachment": {
+    "steps": [
+      {
+        "title": "起始",
+        "tag": "握紧绳端",
+        "cue": "高位滑轮接双头绳，双手相对握住绳端，站稳后髋部微屈。",
+        "x": 46,
+        "y": 55,
+        "at": 0.14
+      },
+      {
+        "title": "下压",
+        "tag": "固定上臂",
+        "cue": "上臂贴近身体，只有前臂绕肘转动，把绳端向下压。",
+        "x": 45,
+        "y": 53,
+        "at": 0.42
+      },
+      {
+        "title": "伸肘",
+        "tag": "绳端分开",
+        "cue": "肘伸直到舒适位置，双手自然分到大腿两侧，手腕保持平直。",
+        "x": 41,
+        "y": 73,
+        "at": 0.84
+      },
+      {
+        "title": "回收",
+        "tag": "控制回升",
+        "cue": "屈肘让绳子慢慢上升，保持肘的位置，不让配重撞回去。",
+        "x": 36,
+        "y": 59,
+        "at": 1.32
+      }
+    ],
+    "issues": [
+      "elbow",
+      "lean",
+      "wrist"
+    ],
+    "muscles": [
+      "triceps",
+      "forearm"
+    ],
+    "duration": 1.82,
+    "angle": "近景",
+    "source": "https://wger.de/media/exercise-video/1900/f7a3e1ae-0cc7-4988-a82e-58e7a5a8e215.MP4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/1900/007caf9d-6be0-4e9e-8b72-577a666d23e5.MP4"
+  },
+  "Triceps_Pushdown": {
+    "steps": [
+      {
+        "title": "就位",
+        "tag": "正握直杆",
+        "cue": "正握直杆，双手间距以手腕舒适为准，身体靠近滑轮站稳。",
+        "x": 43,
+        "y": 42,
+        "at": 0.14
+      },
+      {
+        "title": "下压",
+        "tag": "肘在体侧",
+        "cue": "肘关节贴近肋骨，前臂带动横杆向大腿方向移动。",
+        "x": 43,
+        "y": 44,
+        "at": 0.35
+      },
+      {
+        "title": "伸直",
+        "tag": "稳住手腕",
+        "cue": "横杆接近大腿时伸肘停稳，手腕不向下扣，肩膀不前倾。",
+        "x": 43,
+        "y": 78,
+        "at": 0.66
+      },
+      {
+        "title": "还原",
+        "tag": "平稳回升",
+        "cue": "控制屈肘，让杆回到起点，保持上臂位置不变。",
+        "x": 42,
+        "y": 53,
+        "at": 1.34
+      }
+    ],
+    "issues": [
+      "wrist",
+      "elbow",
+      "lean"
+    ],
+    "muscles": [
+      "triceps",
+      "forearm"
+    ],
+    "duration": 1.92,
+    "angle": "",
+    "source": "https://wger.de/media/exercise-video/660/be6eded8-0bbb-4590-8240-07fc3f1fee36.MP4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": ""
+  },
+  "Barbell_Squat": {
+    "steps": [
+      {
+        "title": "站稳",
+        "tag": "杠落上背",
+        "cue": "先调好保护杆。把杠铃放在上背肌肉上，双手握紧，退步站稳。",
+        "x": 45,
+        "y": 37,
+        "at": 0.14
+      },
+      {
+        "title": "下蹲",
+        "tag": "屈髋屈膝",
+        "cue": "躯干收紧，髋和膝一起弯曲，膝盖大致顺着脚尖方向移动。",
+        "x": 48,
+        "y": 55,
+        "at": 1.6
+      },
+      {
+        "title": "底部",
+        "tag": "全脚掌着地",
+        "cue": "下蹲至脚跟能踩稳、腰背仍能保持稳定的深度，不必强求更深。",
+        "x": 52,
+        "y": 65,
+        "at": 2.94
+      },
+      {
+        "title": "站起",
+        "tag": "胸髋同起",
+        "cue": "全脚掌推地，让胸和髋一起上升，站直后不要向后顶腰。",
+        "x": 43,
+        "y": 49,
+        "at": 4.16
+      }
+    ],
+    "issues": [
+      "knee",
+      "heel",
+      "spine"
+    ],
+    "muscles": [
+      "quadriceps",
+      "gluteal",
+      "abs"
+    ],
+    "duration": 5.09,
+    "angle": "背面",
+    "source": "https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/615/4a49b327-60a9-4e14-838f-42146a0f8c47.mp4"
+  },
+  "Dumbbell_Squat": {
+    "steps": [
+      {
+        "title": "架铃",
+        "tag": "哑铃靠肩",
+        "cue": "示范采用双哑铃肩前架握。让哑铃稳在肩侧，双脚分开站稳。",
+        "x": 53,
+        "y": 31,
+        "at": 0.14
+      },
+      {
+        "title": "下蹲",
+        "tag": "膝随脚尖",
+        "cue": "屈髋屈膝缓慢坐下，保持哑铃靠近肩膀，不要向前滑落。",
+        "x": 48,
+        "y": 66,
+        "at": 0.7
+      },
+      {
+        "title": "停稳",
+        "tag": "脚跟踩实",
+        "cue": "检查脚跟有没有抬起。保持脚掌均匀受力，蹲到能控制的位置。",
+        "x": 50,
+        "y": 76,
+        "at": 1.26
+      },
+      {
+        "title": "蹬起",
+        "tag": "两腿同推",
+        "cue": "双脚同时蹬地，髋膝一起伸展，躯干保持稳定。",
+        "x": 52,
+        "y": 57,
+        "at": 1.75
+      }
+    ],
+    "issues": [
+      "heel",
+      "knee",
+      "ribs"
+    ],
+    "muscles": [
+      "quadriceps",
+      "gluteal",
+      "abs"
+    ],
+    "duration": 2.4,
+    "angle": "",
+    "source": "https://www.dvidshub.net/video/549336/dumbbell-squat",
+    "author": "Capt. Matthew Holfinger, USMC / DVIDS",
+    "license": "Public domain",
+    "altSource": ""
+  },
+  "Romanian_Deadlift": {
+    "steps": [
+      {
+        "title": "握杠",
+        "tag": "杠贴大腿",
+        "cue": "站直，双手握杠放在大腿前，膝盖微屈，腹部收紧。",
+        "x": 42,
+        "y": 63,
+        "at": 0.14
+      },
+      {
+        "title": "屈髋",
+        "tag": "臀部后移",
+        "cue": "臀部向后移，杠铃沿腿向下滑。膝关节保留少量弯曲。",
+        "x": 58,
+        "y": 49,
+        "at": 1.11
+      },
+      {
+        "title": "拉伸",
+        "tag": "背部稳定",
+        "cue": "大腿后侧有明显牵拉、背部仍能保持自然曲线时就停，无需碰地。",
+        "x": 55,
+        "y": 39,
+        "at": 2.62
+      },
+      {
+        "title": "伸髋",
+        "tag": "髋向前移",
+        "cue": "脚掌推地，伸髋站直，杠铃贴腿上移。站稳即可，不向后仰。",
+        "x": 51,
+        "y": 54,
+        "at": 3.59
+      }
+    ],
+    "issues": [
+      "hinge",
+      "spine",
+      "bar"
+    ],
+    "muscles": [
+      "hamstring",
+      "gluteal",
+      "lowerBack"
+    ],
+    "duration": 4.7,
+    "angle": "哑铃变式",
+    "source": "https://wger.de/media/exercise-video/507/d665fe2c-ffc7-4479-af26-39a579593fa2.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/507/7dbdf3ed-cd14-4a1a-8906-3f8bde7b87f1.mp4"
+  },
+  "Leg_Press": {
+    "steps": [
+      {
+        "title": "就位",
+        "tag": "腰臀贴垫",
+        "cue": "调好靠背和安全挡，双脚踩稳踏板，先确认解锁和复位方法。",
+        "x": 35,
+        "y": 44,
+        "at": 0.14
+      },
+      {
+        "title": "屈膝",
+        "tag": "膝随脚尖",
+        "cue": "屈髋屈膝让踏板靠近，膝盖顺着脚尖方向，保持脚掌贴住踏板。",
+        "x": 49,
+        "y": 51,
+        "at": 0.93
+      },
+      {
+        "title": "底部",
+        "tag": "脚跟踩稳",
+        "cue": "在骨盆开始卷起前停住，让臀部和下背保持贴垫。",
+        "x": 63,
+        "y": 57,
+        "at": 1.74
+      },
+      {
+        "title": "推回",
+        "tag": "双腿均匀发力",
+        "cue": "均匀推开踏板，伸膝时别猛顶关节。结束前确认安全挡归位。",
+        "x": 39,
+        "y": 42,
+        "at": 2.49
+      }
+    ],
+    "issues": [
+      "knee",
+      "butt",
+      "heel"
+    ],
+    "muscles": [
+      "quadriceps",
+      "gluteal"
+    ],
+    "duration": 3.18,
+    "angle": "斜侧",
+    "source": "https://wger.de/media/exercise-video/371/ead7ed04-41e9-46f2-86c4-72694229ba72.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/371/01bbfa4a-634b-483c-a111-9e5cd904832a.mp4"
+  },
+  "Leg_Extensions": {
+    "steps": [
+      {
+        "title": "对轴",
+        "tag": "膝对转轴",
+        "cue": "调座椅使膝关节靠近转轴，小腿垫放在踝关节上方，背部靠稳。",
+        "x": 55,
+        "y": 66,
+        "at": 0.14
+      },
+      {
+        "title": "伸膝",
+        "tag": "小腿抬起",
+        "cue": "双手扶稳，脚尖自然朝前，伸膝把垫子向上抬。",
+        "x": 52,
+        "y": 67,
+        "at": 1.42
+      },
+      {
+        "title": "顶端",
+        "tag": "平稳伸展",
+        "cue": "接近伸直时短暂停住，避免用力甩到关节末端。",
+        "x": 51,
+        "y": 52,
+        "at": 3.0
+      },
+      {
+        "title": "下放",
+        "tag": "缓慢屈膝",
+        "cue": "慢慢屈膝，让小腿垫回落，臀部保持贴座。",
+        "x": 57,
+        "y": 63,
+        "at": 4.0
+      }
+    ],
+    "issues": [
+      "axis",
+      "butt",
+      "lean"
+    ],
+    "muscles": [
+      "quadriceps"
+    ],
+    "duration": 5.23,
+    "angle": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_the_Gym_-_Leg_Extension.webm",
+    "author": "Centers for Disease Control and Prevention",
+    "license": "Public domain",
+    "altSource": ""
+  },
+  "Lying_Leg_Curls": {
+    "steps": [
+      {
+        "title": "俯卧",
+        "tag": "对准转轴",
+        "cue": "膝关节对准转轴，滚垫放在小腿后侧靠近脚踝处，双手握稳。",
+        "x": 64,
+        "y": 60,
+        "at": 0.14
+      },
+      {
+        "title": "屈膝",
+        "tag": "脚跟向臀",
+        "cue": "弯曲膝盖，用脚跟带动滚垫朝臀部移动，上身不抬起。",
+        "x": 71,
+        "y": 48,
+        "at": 0.74
+      },
+      {
+        "title": "收紧",
+        "tag": "骨盆贴垫",
+        "cue": "大腿后侧收紧时停住，骨盆仍贴垫，不用抬髋来换高度。",
+        "x": 48,
+        "y": 59,
+        "at": 1.49
+      },
+      {
+        "title": "还原",
+        "tag": "伸膝还原",
+        "cue": "慢慢伸膝，把重量送回起点，避免配重突然落下。",
+        "x": 66,
+        "y": 60,
+        "at": 2.19
+      }
+    ],
+    "issues": [
+      "axis",
+      "prone",
+      "neck"
+    ],
+    "muscles": [
+      "hamstring",
+      "calves"
+    ],
+    "duration": 2.94,
+    "angle": "近景",
+    "source": "https://wger.de/media/exercise-video/365/61c8c988-2a61-4254-b992-52f68b822eff.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/365/38db5fc0-9bbc-4747-bb97-aed6d9d9e999.mp4"
+  },
+  "Standing_Calf_Raises": {
+    "steps": [
+      {
+        "title": "站稳",
+        "tag": "前脚掌踩实",
+        "cue": "前脚掌稳放在踏板上，脚跟留出活动空间，握稳扶手。",
+        "x": 48,
+        "y": 66,
+        "at": 0.14
+      },
+      {
+        "title": "提踵",
+        "tag": "脚跟上提",
+        "cue": "通过踝关节发力，让脚跟向上移动，膝盖保持稳定。",
+        "x": 50,
+        "y": 64,
+        "at": 0.62
+      },
+      {
+        "title": "最高点",
+        "tag": "两侧等高",
+        "cue": "在能保持平衡的高点短暂停住，别把重量滚到脚外侧。",
+        "x": 54,
+        "y": 56,
+        "at": 1.09
+      },
+      {
+        "title": "回落",
+        "tag": "缓慢回落",
+        "cue": "控制脚跟回落到舒适范围，不借反弹快速弹起。",
+        "x": 49,
+        "y": 67,
+        "at": 1.65
+      }
+    ],
+    "issues": [
+      "ankle",
+      "bounce",
+      "knee"
+    ],
+    "muscles": [
+      "calves"
+    ],
+    "duration": 2.31,
+    "angle": "侧面",
+    "source": "https://wger.de/media/exercise-video/622/53776e4d-a2f3-4042-b3c1-b0f2be2d99af.mp4",
+    "author": "Goulart / wger",
+    "license": "CC BY-SA 4.0",
+    "altSource": "https://wger.de/media/exercise-video/622/1eb8afcb-4c81-49d1-87be-bccec261473e.mp4"
+  },
+  "Crunches": {
+    "steps": [
+      {
+        "title": "仰卧",
+        "tag": "脚掌踩稳",
+        "cue": "屈膝仰卧，双脚平踩，双臂交叉于胸前，颈部放松。",
+        "x": 66,
+        "y": 70,
+        "at": 0.14
+      },
+      {
+        "title": "卷起",
+        "tag": "肋骨向骨盆",
+        "cue": "呼气，让下缘肋骨朝骨盆靠近，带动肩胛离开地面。",
+        "x": 43,
+        "y": 58,
+        "at": 0.6
+      },
+      {
+        "title": "收紧",
+        "tag": "肩胛离地",
+        "cue": "腹部收紧时停住，下背保持稳定，无需把整个上身坐起来。",
+        "x": 38,
+        "y": 50,
+        "at": 0.97
+      },
+      {
+        "title": "还原",
+        "tag": "缓慢躺回",
+        "cue": "吸气缓慢放回肩背，不用头部撞地或甩手借力。",
+        "x": 36,
+        "y": 65,
+        "at": 1.53
+      }
+    ],
+    "issues": [
+      "chin",
+      "situp",
+      "heel"
+    ],
+    "muscles": [
+      "abs",
+      "obliques"
+    ],
+    "duration": 1.95,
+    "angle": "",
+    "source": "https://www.dvidshub.net/video/639889/abdominal-crunch",
+    "author": "Capt. Matthew Holfinger, USMC / DVIDS",
+    "license": "Public domain",
+    "altSource": ""
+  },
+  "Plank": {
+    "steps": [
+      {
+        "title": "支撑",
+        "tag": "肘在肩下",
+        "cue": "双前臂撑地，肘大致在肩下，脚尖蹬地。以下四步是同一保持姿势的自查点。",
+        "x": 35,
+        "y": 73,
+        "at": 0.14
+      },
+      {
+        "title": "对齐",
+        "tag": "头背成线",
+        "cue": "视线看向地面，后颈顺着脊柱延伸，肩部主动推离地面。",
+        "x": 32,
+        "y": 53,
+        "at": 1.71
+      },
+      {
+        "title": "收紧",
+        "tag": "髋部稳定",
+        "cue": "收紧腹部与臀部，让肩、髋、脚踝大致在一条线上。",
+        "x": 51,
+        "y": 62,
+        "at": 4.05
+      },
+      {
+        "title": "呼吸",
+        "tag": "保持呼吸",
+        "cue": "保持自然呼吸。姿势开始失稳时，屈膝落地结束这一组。",
+        "x": 46,
+        "y": 57,
+        "at": 6.03
+      }
+    ],
+    "issues": [
+      "sag",
+      "pike",
+      "neck"
+    ],
+    "muscles": [
+      "abs",
+      "obliques",
+      "gluteal"
+    ],
+    "duration": 7.65,
+    "angle": "",
+    "source": "https://www.dvidshub.net/video/825280/forearm-plank",
+    "author": "Staff Sgt. Randall Moose, 301st Fighter Wing / DVIDS",
+    "license": "Public domain",
+    "altSource": ""
+  }
+}

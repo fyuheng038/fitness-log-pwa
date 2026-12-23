@@ -20,3 +20,11 @@ export default function BodyMap({ selected = '', primary = [], secondary = [], o
     <div className="map-caption">{onSelect ? selected ? `已选：${muscleNames[selected]} · 再点取消` : '轻触肌肉，找到对应动作' : <><span className="legend-dot primary-dot"/>主要肌群 <span className="legend-dot secondary-dot"/>辅助肌群</>}</div>
   </div>;
 }
+
+export function AnatomyPair({selected}:{selected:string}){
+ return <div className="anatomyPair">{(['front','back'] as const).map(side=>{
+ const view=geometry[side]
+ return <svg key={side} viewBox={view.viewBox} role="img" aria-label={side==='front'?'正面肌群':'背面肌群'}>
+ {view.parts.filter(p=>!subgroups.has(p.slug)||selected===p.slug).map(part=><g key={part.slug} className={'muscle-shape'+(selected===part.slug?' is-primary':'')}>{part.paths.map((d,i)=><path key={i} d={d}/>)}</g>)}
+ </svg>})}</div>
+}

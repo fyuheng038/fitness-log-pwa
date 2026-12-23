@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
 
-export default function Modal({ children, close, title, fillOnMobile = false }: {
+export default function Modal({ children, close, title, quick=false, fillOnMobile = false }: {
   children: React.ReactNode;
   close: () => void;
   title: string;
-  fillOnMobile?: boolean;
+  fillOnMobile?: boolean; quick?:boolean;
 }) {
+  const y=useRef(0);
   const ref = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -34,9 +35,9 @@ export default function Modal({ children, close, title, fillOnMobile = false }: 
     aria-label={title}
     onCancel={event => { event.preventDefault(); close(); }}
   >
-    <div className="modal-toolbar">
+    <div className="modal-toolbar" onTouchStart={e=>y.current=e.touches[0].clientY} onTouchEnd={e=>{if(quick&&e.changedTouches[0].clientY-y.current>54)close()}}>
       <strong>{title}</strong>
-      <button type="button" className="text-button" onClick={close} aria-label="关闭动作选择">完成</button>
+      <button type="button" className="text-button" onClick={close} aria-label={quick?"关闭教学":"关闭动作选择"}>{quick?"关闭":"完成"}</button>
     </div>
     <div className="modal-content" ref={contentRef}>{children}</div>
   </dialog>;
