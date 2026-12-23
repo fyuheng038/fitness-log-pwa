@@ -13,6 +13,10 @@ export function normalizeBackup(raw: unknown): AppData {
   if (!value.templates.every((t: any) => t && typeof t.templateName === 'string' && Array.isArray(t.exercises) && t.exercises.every((e: unknown) => typeof e === 'string'))) return fail();
   if (!library.every((e: any) => e && typeof e.exerciseName === 'string' && (e.aliases === undefined || Array.isArray(e.aliases) && e.aliases.every((a: unknown) => typeof a === 'string')))) return fail();
   if (!native) {
+    if (value.favoriteExercises !== undefined && (!Array.isArray(value.favoriteExercises) || !value.favoriteExercises.every((id:unknown)=>typeof id==='string'))) return fail();
+    for (const training of value.trainings) for (const ex of training.exercises) {
+      if (ex.series !== undefined && (!Array.isArray(ex.series) || !ex.series.every((row:any)=>row && typeof row.weight==='string' && typeof row.reps==='string'))) return fail();
+    }
     if (value.nutrition !== undefined && !isNutritionLog(value.nutrition)) {
       throw new Error('备份中的饮食记录或营养目标格式不正确');
     }

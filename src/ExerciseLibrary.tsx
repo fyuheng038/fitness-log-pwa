@@ -1,5 +1,7 @@
-import { useLayoutEffect, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ChevronRight, Dumbbell, Plus, Search } from 'lucide-react';
+import Coach from './Coach';
+import {asset} from './coaching';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Star, ChevronRight, Dumbbell, Plus, Search } from 'lucide-react';
 import type { AppData, DemoMedia, LibraryItem } from './types';
 import { addToTemplate, byId, catalog, equipmentOptions, filterCatalog, muscleNames, personalFor, resolveExercise, type CatalogExercise } from './catalog';
 import BodyMap from './BodyMap';
@@ -13,19 +15,15 @@ export function safeMedia(media?: DemoMedia) {
     (media.kind === 'image' && /^data:image\/(gif|png|jpeg|webp);base64,[a-zA-Z0-9+/=\r\n]+$/.test(media.src))) ? media : undefined;
 }
 
-function Demonstration({ exercise, media }: { exercise?: CatalogExercise; media?: DemoMedia }) {
-  const [frame, setFrame] = useState(0);
-  const [playing, setPlaying] = useState(false);
+function Demonstration({ media }: { media: DemoMedia }) {
   const [failed, setFailed] = useState(false);
   const custom = safeMedia(media);
-  useEffect(() => { if (!playing) return; const id = window.setInterval(() => setFrame(f => 1 - f), 1600); return () => clearInterval(id); }, [playing]);
+  if (!custom) return null;
   return <section className="demo-section" aria-label="动作演示">
-    <div className="section-line"><h2>{custom ? '我的演示' : '动作分解图'}</h2>{exercise && !custom && <small className="muted">{frame + 1} / 2</small>}</div>
-    {custom ? custom.kind === 'video' ? <video className="demo-media" controls playsInline preload="metadata" src={custom.src} onError={() => setFailed(true)} /> : <img className="demo-media" src={custom.src} alt={custom.name || '自定义动作演示'} onError={() => setFailed(true)} /> : exercise ? <>
-      <div className="demo-frame">{exercise.images.map((src, index) => <img key={src} src={src} hidden={frame !== index} alt={`${exercise.name}：姿势 ${index + 1}`} onError={() => setFailed(true)} />)}</div>
-      <div className="demo-controls"><button type="button" aria-pressed={frame === 0} onClick={() => { setPlaying(false); setFrame(0); }}>姿势 1</button><button type="button" aria-pressed={frame === 1} onClick={() => { setPlaying(false); setFrame(1); }}>姿势 2</button><button type="button" aria-pressed={playing} onClick={() => setPlaying(p => !p)}>{playing ? '暂停轮播' : '轮播查看'}</button></div>
-      <p className="fine-print">分解图展示两个姿势，并非连续动作视频。<a href={exercise.source} target="_blank" rel="noreferrer">图片来源</a> · <a href="/ExerciseDB-LICENSE.txt" target="_blank" rel="noreferrer">Unlicense</a></p>
-    </> : <div className="empty-demo"><Dumbbell/><p>添加你的动作演示</p><small>支持 GIF、图片、MP4 和 WebM</small></div>}
+    <div className="section-line"><h2>我的演示</h2></div>
+    {custom.kind === 'video'
+      ? <video className="demo-media" controls playsInline preload="metadata" src={custom.src} onError={() => setFailed(true)} />
+      : <img className="demo-media" src={custom.src} alt={custom.name || '自定义动作演示'} onError={() => setFailed(true)} />}
     {failed && <p role="alert" className="form-error">演示无法加载，请检查网络或更换支持的媒体文件。</p>}
   </section>;
 }
@@ -84,23 +82,17 @@ function ExerciseDetails({ exercise, data, update, back, pick, start }: Shared &
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const history = data.trainings.filter(t => t.exercises.some(ex => resolveExercise(ex, data.library)?.id === exercise.id));
+
   async function add() {
     setMessage(''); setError(''); setBusy(true);
     try { await update(addToTemplate(data, templateId, exercise)); setMessage('已加入模板，下次开始训练即可载入。'); }
     catch (err) { setError(err instanceof Error ? err.message : '保存失败，请重试。'); }
     finally { setBusy(false); }
   }
-  return <div className="exercise-details">
-    <button type="button" className="text-button back-catalog" onClick={back}><ArrowLeft size={18}/>返回动作列表</button>
-    <div className="detail-title"><span className="eyebrow">{exercise.equipment} · {history.length} 次已关联训练</span><h2>{exercise.name}</h2><p>{exercise.englishName}</p></div>
-    {pick ? <button type="button" className="primary" onClick={() => pick(exercise)}><Plus/>选择这个动作</button> : <button type="button" className="primary" onClick={() => start?.(exercise)}><Plus/>用这个动作开始训练</button>}
-    <Demonstration key={exercise.id + (personal?.demo?.name ?? '')} exercise={exercise} media={personal?.demo} />
-    <section className="card muscle-detail"><BodyMap primary={exercise.primary} secondary={exercise.secondary}/><div><h3>主要肌群</h3><p>{exercise.primary.map(m => muscleNames[m]).join('、')}</p>{exercise.secondary.length > 0 && <><h3>辅助肌群</h3><p>{exercise.secondary.map(m => muscleNames[m]).join('、')}</p></>}</div></section>
-    <section className="card instruction-card"><h2>动作要点</h2><ol>{exercise.steps.map(step => <li key={step}>{step}</li>)}</ol></section>
-    {!pick && <section className="card template-add"><h2>加入我的模板</h2>{data.templates.length ? <><label>选择模板<select value={templateId} onChange={e => setTemplateId(e.target.value)}>{data.templates.map(t => <option key={t.id} value={t.id}>{t.templateName}</option>)}</select></label><button type="button" className="secondary compact" disabled={busy || !templateId} onClick={add}>添加到模板</button></> : <p className="muted">先到「模板」页新建一个训练模板。</p>}<p role="status" className="success-message">{message}</p>{error && <p role="alert" className="form-error">{error}</p>}</section>}
+  return <Coach exercise={exercise} data={data} update={update} back={back} pick={!!pick}
+    choose={()=> (pick??start)?.(exercise)} template={!pick && <section className="card template-add">{data.templates.length ? <><label>选择模板<select value={templateId} onChange={e => setTemplateId(e.target.value)}>{data.templates.map(t => <option key={t.id} value={t.id}>{t.templateName}</option>)}</select></label><button type="button" className="secondary compact" disabled={busy || !templateId} onClick={add}>添加到模板</button></> : <p className="muted">先到「模板」页新建一个训练模板。</p>}<p role="status" className="success-message">{message}</p>{error && <p role="alert" className="form-error">{error}</p>}</section>}>
     <PersonalFields key={exercise.id} data={data} update={update} exercise={exercise} item={personal}/>
-  </div>;
+  </Coach>;
 }
 
 export function CatalogExplorer({ data, update, pick, start }: Shared & { pick?: (ex: CatalogExercise) => void; start?: (ex: CatalogExercise) => void }) {
@@ -108,6 +100,7 @@ export function CatalogExplorer({ data, update, pick, start }: Shared & { pick?:
   const [muscle, setMuscle] = useState('');
   const [equipment, setEquipment] = useState('');
   const [selected, setSelected] = useState<string>();
+  const [stars, setStars] = useState(false);
   const top=useRef<HTMLDivElement>(null)
   const offset=useRef(0)
   useLayoutEffect(()=>{
@@ -115,14 +108,14 @@ export function CatalogExplorer({ data, update, pick, start }: Shared & { pick?:
     if(pane) pane.scrollTop=selected?0:offset.current
   },[selected])
   const ex = byId(selected);
-  const results = filterCatalog(query, muscle, equipment);
+  const results = filterCatalog(query, muscle, equipment).filter(ex=>!stars || data.favoriteExercises?.includes(ex.id));
   if (ex) return <div ref={top}><ExerciseDetails key={ex.id} exercise={ex} data={data} update={update} back={() => setSelected(undefined)} pick={pick} start={start}/></div>;
   return <section className="catalog-explorer" ref={top}>
     <div className="card explorer-hero"><div className="explorer-copy"><h2>按部位查找</h2><p>轻点肌肉，查看<br/>对应动作和要点。</p></div><BodyMap selected={muscle} onSelect={setMuscle}/></div>
     <div className="search"><Search/><input aria-label="搜索标准动作" placeholder="搜索动作、器械或肌群" value={query} onChange={e => setQuery(e.target.value)}/></div>
     <div className="catalog-filters"><label>肌肉部位<select value={muscle} onChange={e => setMuscle(e.target.value)}><option value="">全部部位</option>{Object.entries(muscleNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label><label>训练器械<select value={equipment} onChange={e => setEquipment(e.target.value)}><option value="">全部器械</option>{equipmentOptions.map(e => <option key={e}>{e}</option>)}</select></label></div>
-    <div className="section-line"><h2>{muscle ? muscleNames[muscle] + '动作' : '探索动作'} <small>{results.length}</small></h2>{(muscle || equipment || query) && <button type="button" className="text-button" onClick={() => { setMuscle(''); setEquipment(''); setQuery(''); }}>清除筛选</button>}</div>
-    <div className="catalog-list">{results.map(exercise => <button type="button" className="card catalog-item" key={exercise.id} onClick={() => {offset.current=top.current?.closest('.modal-content, main')?.scrollTop??0;setSelected(exercise.id)}}><img src={exercise.images[0]} loading="lazy" alt=""/><span><b>{exercise.name}</b><small>{exercise.equipment} · {exercise.primary.map(m => muscleNames[m]).join('、')}</small></span><ChevronRight size={18}/></button>)}</div>
+    <div className="section-line"><h2>{muscle ? muscleNames[muscle] + '动作' : '探索动作'} <small>{results.length}</small></h2><button className="text-button onlyStars" aria-pressed={stars} onClick={()=>setStars(!stars)}><Star size={17} fill={stars?"currentColor":"none"}/>收藏</button>{(muscle || equipment || query) && <button type="button" className="text-button" onClick={() => { setMuscle(''); setEquipment(''); setQuery(''); }}>清除筛选</button>}</div>
+    <div className="catalog-list">{results.map(exercise => <button type="button" className="card catalog-item" key={exercise.id} onClick={() => {offset.current=top.current?.closest('.modal-content, main')?.scrollTop??0;setSelected(exercise.id)}}><span className="coachCover"><img src={asset(exercise.id)} loading="lazy" alt=""/></span><span><b>{exercise.name}</b><small>{exercise.equipment} · {exercise.primary.map(m => muscleNames[m]).join('、')}</small></span><ChevronRight size={18}/></button>)}</div>
     {!results.length && <div className="card empty-state"><Dumbbell/><h3>暂无符合条件的动作</h3><p>试试其他部位、器械或更短的关键词。</p></div>}
     <p className="fine-print attribution">人体图：<a href="https://github.com/melihcolpan/MuscleMap" target="_blank" rel="noreferrer">MuscleMap</a> · <a href="/MuscleMap-LICENSE.txt" target="_blank" rel="noreferrer">MIT</a></p>
   </section>;

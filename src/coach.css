@@ -1,0 +1,561 @@
+.library-page:has(.coachHeader) > :is(.header, .subnav, .library-tabs) {
+  display: none;
+}
+.coach {
+  --limb: color-mix(in srgb, var(--muted) 30%, var(--surface));
+  --joint: color-mix(in srgb, var(--muted) 48%, var(--surface));
+  font-size: 15px;
+  color: var(--ink);
+  position: relative;
+  min-width: 0;
+}
+.coach :where(button:not(.icon-button, .primary, .secondary, .text-button, .segmented button)) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  border: 0;
+}
+.coachHeader {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 14px 0;
+  z-index: 3;
+}
+.coachHeader h1 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+  text-align: center;
+  margin: 0;
+}
+.coachHeader > .icon-button,
+.coachAction {
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.coachHeader .icon-button[aria-pressed='true'],
+.onlyStars[aria-pressed='true'] {
+  color: #e99a12;
+}
+.coach h2 {
+  font-size: 17px;
+  letter-spacing: -0.35px;
+  margin: 0;
+  line-height: 1.4;
+}
+.coach p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.coach .coachTabs {
+  margin: 14px 0;
+  padding: 3px;
+  scroll-margin-top: 86px;
+}
+.coach .coachTabs button {
+  height: 39px;
+  font-size: 14px;
+}
+.coachCard {
+  border-radius: var(--radius);
+  padding: 14px;
+  background: var(--surface);
+  margin-bottom: 13px;
+  min-width: 0;
+}
+.coachRow,
+.checkTabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.coachRow {
+  margin: -5px 0 5px;
+  flex-wrap: wrap;
+}
+.coach .coachLink.coachLink,
+.coach .checkTabs button,
+.exercise .helpButton {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 550;
+  min-width: 44px;
+}
+.coach .checkTabs {
+  gap: 2px;
+}
+.coach .checkTabs button {
+  font-size: 13px;
+  position: relative;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0 4px;
+}
+.coach .checkTabs button[aria-pressed='true'] {
+  font-weight: 650;
+  color: var(--green);
+}
+.checkTabs button[aria-pressed='true']:after {
+  content: '';
+  height: 3px;
+  width: 14px;
+  background: currentColor;
+  position: absolute;
+  bottom: 4px;
+  border-radius: 5px;
+}
+.frameGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 6px 0 15px;
+}
+.coach .frameGrid button {
+  display: grid;
+  justify-content: stretch;
+  position: relative;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+}
+.filmFrame {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  background-color: var(--field);
+  background-size: 200% 200%;
+  border-radius: 10px;
+}
+.coach .frameGrid [aria-pressed='true'] {
+  color: var(--green);
+  font-weight: 650;
+}
+.frameGrid [aria-pressed='true'] .filmFrame {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--green);
+}
+.frameGrid [aria-pressed='true']:after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  left: calc(50% - 3px);
+  bottom: -7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.coach .stepInfo {
+  min-height: 3.12em;
+}
+.stepInfo b,
+.coach .roleHint {
+  color: var(--green);
+}
+.coach .film {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  color: white;
+  background: #141518;
+  border-radius: var(--radius);
+  width: 100%;
+}
+.film video,
+.film > .filmFrame,
+.coach .film > .touchFilm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+.film video {
+  pointer-events: none;
+}
+.film > .filmFrame {
+  background-color: var(--field);
+}
+.film .filmTools,
+.film .filmBar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.filmTools {
+  top: 4px;
+  right: 9px;
+  gap: 3px;
+}
+.coach .filmTools button {
+  min-width: 44px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.filmTools span,
+.callout b {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 30px;
+  background: #191a1d80;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 0 0 1px #ffffff42;
+}
+.film .callout,
+.film .callout svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.callout i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  background: #49e9b4;
+  box-shadow: 0 0 0 5px #41dfae6b;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+}
+.callout b {
+  position: absolute;
+  right: 5%;
+  top: 44%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 550;
+  background: #14211ede;
+  border-radius: 10px;
+}
+.callout b.leftSide {
+  right: auto;
+  left: 5%;
+}
+.filmBar,
+.filmFailure {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px 4px 1px;
+  background: linear-gradient(transparent, #090b0faa 64%, #090b0fd1);
+  text-align: center;
+}
+.filmFailure {
+  padding-bottom: 10px;
+  font-size: 13px;
+}
+.coach .filmBar button {
+  min-width: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.coach .filmBar input {
+  width: 0;
+  flex: 1;
+  height: 44px;
+  min-width: 0;
+  background: none;
+  appearance: auto;
+  -webkit-appearance: auto;
+  accent-color: white;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  margin: 0 6px 0 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.coach .filmBar small {
+  font-size: 11px;
+  color: white;
+  min-width: 30px;
+}
+.coach .film.filmWide {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  padding: 0;
+}
+.filmWide .filmTools {
+  top: var(--top);
+}
+.filmWide .filmBar {
+  bottom: var(--bot);
+}
+.coachPair,
+.anatomyPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.coachPair > div {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--green);
+  background: var(--field);
+  border-radius: 15px;
+  padding: 4px 0 10px;
+}
+.coachPair > div + div {
+  color: light-dark(#cc4540, #ff847c);
+}
+.coachPair svg:first-child:not(.lucide),
+.anatomyPair svg {
+  width: 100%;
+  display: block;
+}
+.coachPair b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 580;
+}
+.coach .coachTip,
+.coach .coachCredits {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.coach .coachCredits {
+  font-size: 11px;
+  text-align: center;
+}
+.coach .coachCredits a {
+  color: inherit;
+  text-decoration: underline;
+}
+.coachNote {
+  white-space: pre-wrap;
+}
+.coachCard .personal-fields {
+  padding: 0;
+  box-shadow: none;
+  border: none;
+}
+.coachCard .personal-fields > h2 {
+  display: none;
+}
+.coach button.lastTraining,
+.coach button.muscleChoice,
+.coach .coachPast {
+  display: flex;
+  width: 100%;
+  padding: 11px 0;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+.coach button.muscleChoice,
+.coach .coachPast {
+  border-top: 1px solid var(--line);
+}
+.coach .coachPast {
+  display: block;
+  margin-top: 10px;
+}
+.coachPast > div {
+  padding-top: 8px;
+  overflow-wrap: anywhere;
+}
+.coach .muscleChoice b,
+.lastTraining b {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 580;
+  overflow-wrap: anywhere;
+}
+.coach .muscleChoice[aria-pressed='true'] {
+  color: var(--green);
+}
+.coach .roleHint,
+.setHint {
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--tint);
+  font-size: 14px;
+  color: var(--green);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.anatomyPair {
+  margin: 10px auto;
+  max-width: 310px;
+}
+.anatomyPair svg {
+  height: 254px;
+}
+.anatomyPair .muscle-shape {
+  fill: var(--limb);
+  stroke: var(--surface);
+}
+.anatomyPair .is-primary {
+  fill: var(--green);
+}
+.coach .lastTraining b {
+  text-align: right;
+}
+.coach .lastTraining small,
+.coach .muscleChoice small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.coach .coachAction {
+  color: var(--cta-ink);
+  background: var(--cta);
+  box-shadow:
+    0 5px 18px #00886124,
+    inset 0 2px 3px #ffffff58;
+}
+.coach .coachTemplate {
+  margin: 14px 0;
+  text-align: center;
+  color: var(--green);
+  font-size: 14px;
+}
+.coach summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.coach .template-add {
+  color: var(--ink);
+  text-align: left;
+}
+.coach .quickSteps {
+  margin-top: 12px;
+}
+.exercise-modal:has(.quickSteps) .modal-toolbar {
+  touch-action: none;
+}
+.catalog-item .coachCover {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 78px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 11px;
+}
+.catalog-list .catalog-item .coachCover img {
+  position: absolute;
+  max-width: none;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  right: 0;
+  object-fit: fill;
+  border-radius: 0;
+}
+.exercise .helpButton {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.exercise .setGrid {
+  display: grid;
+  grid-template-columns: 20px repeat(2, minmax(0, 1fr)) 44px;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+  font-size: 13px;
+}
+.setGrid .markSet {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--field);
+  color: var(--muted);
+  border-radius: 50%;
+}
+.setGrid .markSet[aria-pressed='true'] {
+  background: var(--cta);
+  color: var(--cta-ink);
+}
+.exercise .setGrid input {
+  min-width: 0;
+  width: 100%;
+  padding: 8px;
+  text-align: center;
+  font-size: 16px;
+}
+.setGrid input:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: var(--green);
+  background: var(--tint);
+}
+.setTools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.setTools .text-button {
+  font-size: 13px;
+}
+.setDetail {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+@container (max-width:365px) {
+  .coachCard {
+    padding: 12px;
+  }
+  .coach h2 {
+    font-size: 16px;
+  }
+  .coach .checkTabs button {
+    font-size: 12px;
+    min-width: 39px;
+    padding-inline: 1px;
+  }
+  .coach .coachTabs button {
+    font-size: 13px;
+  }
+  .coach .frameGrid button,
+  .coachPair b,
+  .callout b {
+    font-size: 12px;
+  }
+  .coach .filmBar button {
+    min-width: 40px;
+  }
+  .coach .coachRow {
+    gap: 1px;
+  }
+  .catalog-item .coachCover {
+    width: 60px;
+  }
+}
