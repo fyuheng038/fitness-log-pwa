@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Check,
   ChevronLeft,
   ChevronRight,
+  LoaderCircle,
   Maximize,
   Minimize,
   Pause,
@@ -34,6 +35,26 @@ function Frame({ id, index }: { id: string; index: number }) {
   );
 }
 
+// Some WebKit media requests bypass the service worker. Once playback has
+// started, let it cache a normal GET if the native request didn't fill it.
+const warming = new Set<string>();
+function cacheForReplay(src: string) {
+  if (!navigator.serviceWorker?.controller || !window.caches || warming.has(src)) return;
+  warming.add(src);
+  window.setTimeout(async () => {
+    try {
+      if (navigator.onLine && !(await caches.match(src))) {
+        const response = await fetch(src, { cache: 'force-cache' });
+        await response.blob();
+      }
+    } catch {
+      // Offline storage is optional and must never interrupt playback.
+    } finally {
+      warming.delete(src);
+    }
+  }, 3500);
+}
+
 function Player({
   exercise,
   quick = false,
@@ -48,7 +69,7 @@ function Player({
   const { id, name } = exercise;
   const { steps, angle, duration } = lessonFor(id);
   const [active, select] = useState(1),
-    [playing, play] = useState(false),
+    [playback, setPlayback] = useState<'paused' | 'waiting' | 'playing'>('paused'),
     [loop, repeat] = useState(false);
   const [alt, change] = useState(false),
     [speed, rate] = useState(1),
@@ -62,7 +83,14 @@ function Player({
     wrap = useRef<HTMLDivElement>(null);
   const start = useRef(steps[1].at),
     resume = useRef(false),
-    pending = useRef(false);
+    playOnSwitch = useRef(false),
+    attempt = useRef(0),
+    requested = useRef(false),
+    recovery = useRef<AbortController | null>(null),
+    localUrl = useRef('');
+  const playing = playback !== 'paused';
+  const waiting = playback === 'waiting';
+  const src = asset(id, alt ? 'angle.mp4' : 'coach.mp4');
   const focus = steps[active];
   const cut = (i: number) => (i === 0 ? 0 : i === 4 ? length : (steps[i - 1].at + steps[i].at) / 2);
   function seek(at: number) {
@@ -72,21 +100,83 @@ function Player({
   }
   function run() {
     const v = ref.current;
-    if (!v || v.readyState === 0) {
-      pending.current = true;
-      return;
+    if (!v) return;
+    requested.current = true;
+    setPlayback('waiting');
+    if (recovery.current) return;
+    const token = ++attempt.current;
+    if (failed || v.error) {
+      if (localUrl.current) {
+        URL.revokeObjectURL(localUrl.current);
+        localUrl.current = '';
+        v.src = src;
+      }
+      fail(false);
+      canPlay(false);
+      v.load();
     }
+    // Keep play() inside the tap even before metadata arrives. The media
+    // element queues the request and starts as soon as it has enough data.
+    v.muted = true;
     v.playbackRate = speed;
-    v.play().catch(() => play(false));
+    v.play().catch(() => {
+      if (attempt.current !== token || ref.current !== v || v.error || recovery.current) return;
+      requested.current = false;
+      setPlayback('paused');
+      fail(true);
+    });
   }
   function pause() {
-    pending.current = false;
+    ++attempt.current;
+    requested.current = false;
+    playOnSwitch.current = false;
     ref.current?.pause();
-    play(false);
+    setPlayback('paused');
   }
+  // If native playback cannot reach the network or read the server's
+  // response, retry once via the app cache without losing the first tap.
+  async function recover(v: HTMLVideoElement) {
+    if (ref.current !== v || recovery.current) return;
+    const controller = new AbortController();
+    recovery.current = controller;
+    try {
+      if (localUrl.current) throw Error();
+      const response = (await window.caches?.match(src)) ?? (await fetch(src, { signal: controller.signal }));
+      if (!response.ok) throw Error();
+      const blob = await response.blob();
+      if (ref.current !== v || controller.signal.aborted) return;
+      localUrl.current = URL.createObjectURL(blob);
+      v.src = localUrl.current;
+      recovery.current = null;
+      if (requested.current) run();
+    } catch {
+      if (ref.current !== v || controller.signal.aborted) return;
+      recovery.current = null;
+      pause();
+      fail(true);
+    }
+  }
+  useLayoutEffect(
+    () => () => {
+      recovery.current?.abort();
+      recovery.current = null;
+      if (localUrl.current) URL.revokeObjectURL(localUrl.current);
+      localUrl.current = '';
+    },
+    [src],
+  );
   function toggle() {
     if (playing) pause();
     else run();
+  }
+  function switchSource(next: boolean, at: number, autoplay: boolean) {
+    start.current = at;
+    playOnSwitch.current = autoplay;
+    canPlay(false);
+    fail(false);
+    measure(next ? 0 : duration);
+    track(at);
+    change(next);
   }
   function choose(i: number, cycle = loop) {
     pause();
@@ -95,9 +185,7 @@ function Player({
     repeat(cycle);
     const at = cycle ? cut(i) : steps[i].at;
     if (alt) {
-      start.current = at;
-      pending.current = cycle;
-      change(false);
+      switchSource(false, at, cycle);
     } else {
       seek(at);
       if (cycle) run();
@@ -107,10 +195,14 @@ function Player({
     pause();
     repeat(false);
     magnify(false);
-    start.current = alt ? steps[active].at : 0;
-    pending.current = true;
-    change(!alt);
+    switchSource(!alt, alt ? steps[active].at : 0, true);
   }
+  useLayoutEffect(() => {
+    if (playOnSwitch.current) {
+      playOnSwitch.current = false;
+      run();
+    }
+  }, [src]);
   useEffect(() => {
     if (!showSteps) {
       pause();
@@ -118,37 +210,17 @@ function Player({
     }
   }, [showSteps]);
   useEffect(() => {
-    const v = ref.current!;
-    const abort = new AbortController();
-    let src = '';
-    fail(false);
-    canPlay(false);
-    measure(alt ? 0 : duration);
-    track(start.current);
-    // Request a complete small clip so the service worker can cache a 200 response on iOS.
-    fetch(asset(id, alt ? 'angle.mp4' : 'coach.mp4'), { signal: abort.signal })
-      .then((r) => {
-        if (!r.ok) throw Error();
-        return r.blob();
-      })
-      .then((blob) => {
-        if (abort.signal.aborted) return;
-        src = URL.createObjectURL(blob);
-        v.src = src;
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) fail(true);
-      });
-    return () => {
-      abort.abort();
-      v.pause();
-      v.removeAttribute('src');
-      v.load();
-      if (src) URL.revokeObjectURL(src);
-    };
-  }, [id, alt, duration]);
+    if (!waiting) return;
+    const timeout = window.setTimeout(() => {
+      recovery.current?.abort();
+      recovery.current = null;
+      pause();
+      fail(true);
+    }, 20000);
+    return () => window.clearTimeout(timeout);
+  }, [waiting, src]);
   useEffect(() => {
-    if (!playing) return;
+    if (playback !== 'playing') return;
     const v = ref.current!;
     const timer = window.setInterval(() => {
       if (!v.readyState || v.seeking) return;
@@ -160,7 +232,7 @@ function Player({
       if (!alt && !loop) select([0, 1, 2, 3].find((i) => v.currentTime < cut(i + 1)) ?? 3);
     }, 40);
     return () => clearInterval(timer);
-  }, [playing, loop, active, length, alt]);
+  }, [playback, loop, active, length, alt]);
   useEffect(() => {
     const exit = () => {
       if (!document.fullscreenElement) expand(false);
@@ -200,7 +272,9 @@ function Player({
     <>
       <div ref={wrap} className={'film' + (wide ? ' filmWide' : '')}>
         <video
+          key={src}
           ref={ref}
+          src={src}
           muted
           playsInline
           loop={!loop}
@@ -215,14 +289,25 @@ function Player({
             measure(v.duration);
             v.playbackRate = speed;
             v.currentTime = start.current;
-            if (pending.current) run();
           }}
           onLoadedData={() => canPlay(true)}
-          onError={(e) => {
-            if (e.currentTarget.hasAttribute('src')) fail(true);
+          onError={(e) => void recover(e.currentTarget)}
+          onWaiting={(e) => {
+            if (!e.currentTarget.paused) setPlayback('waiting');
           }}
-          onPlay={() => play(true)}
-          onPause={() => play(false)}
+          onPlaying={(e) => {
+            if (e.currentTarget.paused) return;
+            canPlay(true);
+            requested.current = true;
+            setPlayback('playing');
+            cacheForReplay(src);
+          }}
+          onPause={(e) => {
+            if (e.currentTarget.paused && !e.currentTarget.error) {
+              requested.current = false;
+              setPlayback('paused');
+            }
+          }}
           onEnded={() => {
             if (loop) {
               seek(cut(active));
@@ -231,12 +316,12 @@ function Player({
           }}
         />
         {(!ready || failed) && <Frame id={id} index={active} />}
-        <button
-          className="touchFilm"
-          aria-label="播放或暂停演示"
-          onClick={toggle}
-          disabled={!ready || failed}
-        />
+        <button className="touchFilm" aria-label="播放或暂停演示" onClick={toggle} />
+        {waiting && (
+          <span className="filmLoading" role="status">
+            <LoaderCircle size={17} aria-hidden="true" /> 正在加载
+          </span>
+        )}
         {point && (
           <div className="callout" aria-hidden="true">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -276,10 +361,12 @@ function Player({
           )}
         </div>
         {failed ? (
-          <div className="filmFailure">视频暂不可用，可查看分步图</div>
+          <div className="filmFailure">
+            <button onClick={run}>视频未能播放，轻点重试</button>
+          </div>
         ) : (
           <div className="filmBar">
-            <button aria-label={playing ? '暂停' : '播放'} disabled={!ready} onClick={toggle}>
+            <button aria-label={playing ? '暂停' : '播放'} onClick={toggle}>
               {playing ? <Pause fill="currentColor" size={18} /> : <Play fill="currentColor" size={18} />}
             </button>
             <input
