@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { videoCache } from './scripts/video-cache.ts';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
@@ -32,7 +33,12 @@ export default defineConfig({
         }, {
           urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/exercise-media/'),
           handler: 'CacheFirst',
-          options: { cacheName: 'fitness-exercise-media-v1', expiration: { maxEntries: 96, maxAgeSeconds: 30 * 24 * 60 * 60, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+          options: {
+            plugins: [videoCache],
+            cacheName: 'fitness-exercise-media-v1',
+            expiration: { maxEntries: 96, maxAgeSeconds: 30 * 24 * 60 * 60, purgeOnQuotaError: true },
+            cacheableResponse: { statuses: [200] },
+          },
         }],
       },
     }),
